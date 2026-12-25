@@ -1,6 +1,6 @@
 /* เอฟเฟกต์ WebGL แยกตามแนวเพลง
    gfx(ชื่อ, {M:จุดเริ่ม, C:เป้าหมาย, r:กรอบภาพเป้าหมาย, img, col, wait, dur, dim, z})  หน่วยเวลาเป็นวินาที
-   ชื่อ: atk-<แนว>  heal-<แนว>  shield  hook  place   สีมาจากสีแนวใน data/genre.js */
+   ชื่อ: atk-<แนว>  heal-<แนว>  shield  hook  place   สีมาจากสีแนวใน Set-1/genre.js */
 const GLFX=(()=>{
 const HEAD=`precision highp float;uniform sampler2D A;uniform float T,Z,DM,QA,BK,SL;uniform vec2 R,M,C;uniform vec4 RC,UV,FD;uniform vec3 c1;
 #define PI 3.14159265

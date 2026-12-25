@@ -297,7 +297,7 @@ h2.sec{font:600 calc(4.4*var(--u))/1.4 Kanit,Anuphan;margin:calc(6*var(--u)) 0 c
 
 /* ================= Graphics Upgrade V2 : ภาพจาก Asset Pack ================= */
 #game{background:#04021a}
-#arena{position:absolute;inset:0;background:url(gfx/arena.webp) 50% 60%/cover no-repeat;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),opacity .5s;will-change:transform}
+#arena{position:absolute;inset:0;background:url(Set-1/arena.webp) 50% 60%/cover no-repeat;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),opacity .5s;will-change:transform}
 #game[data-screen=title] #arena{transform:scale(1.02)}
 #game[data-screen=set] #arena{transform:scale(1.25) translateY(-6%);opacity:.75}
 #game[data-screen=battle] #arena{transform:scale(1.12);opacity:.85}
@@ -315,7 +315,7 @@ h2.sec{font:600 calc(4.4*var(--u))/1.4 Kanit,Anuphan;margin:calc(6*var(--u)) 0 c
 .card .in::after,.gc .in::after{background:linear-gradient(#0000 44%,#07041ccc 74%,#07041c)}
 .gc .in img.g{height:auto;aspect-ratio:1;bottom:auto}
 .frm{position:absolute;inset:0;background:50% 50%/100% 100% no-repeat;pointer-events:none;z-index:2}
-.N .frm{background-image:url(gfx/frame-N.webp)}.R .frm{background-image:url(gfx/frame-R.webp)}.SR .frm{background-image:url(gfx/frame-SR.webp)}.SSR .frm{background-image:url(gfx/frame-SSR.webp)}.UR .frm{background-image:url(gfx/frame-UR.webp)}
+.N .frm{background-image:url(Set-1/frame-N.webp)}.R .frm{background-image:url(Set-1/frame-R.webp)}.SR .frm{background-image:url(Set-1/frame-SR.webp)}.SSR .frm{background-image:url(Set-1/frame-SSR.webp)}.UR .frm{background-image:url(Set-1/frame-UR.webp)}
 .UR .in::before,.SSR .in::before{inset:-20% -60%}
 .tx{left:12%;right:12%;bottom:20.5%}.nm{display:block;text-wrap:balance}
 .plate{position:absolute;z-index:3;left:7%;right:7%;top:83%;height:11.5%;display:flex;align-items:center;justify-content:center;white-space:nowrap}
@@ -346,7 +346,7 @@ h2.sec{font:600 calc(4.4*var(--u))/1.4 Kanit,Anuphan;margin:calc(6*var(--u)) 0 c
 .big .rar{font-size:calc(8.6*var(--u));top:12%;right:12%}.big .cost{width:calc(15*var(--u));height:calc(15*var(--u));font-size:calc(8.6*var(--u));left:-2%;top:-2%}
 .big .sk{padding:calc(1.8*var(--u)) calc(2.4*var(--u));margin-top:calc(1.6*var(--u));background:#1a0d11e6}
 /* หลังการ์ด */
-.back{background:url(gfx/back.webp) 50%/100% 100% no-repeat;border:0;border-radius:0;height:calc(10.2*var(--u))}
+.back{background:url(Set-1/back.webp) 50%/100% 100% no-repeat;border:0;border-radius:0;height:calc(10.2*var(--u))}
 .deck{display:flex;align-items:center;gap:calc(1*var(--u));font-size:calc(3.6*var(--u));color:#fff;top:calc(-1.4*var(--u))}.deck .back{width:calc(4*var(--u));height:calc(6.2*var(--u));margin:0;display:block}
 /* ช่องบนเวที */
 .tile>img.g{height:auto;aspect-ratio:1;bottom:auto}
@@ -380,7 +380,7 @@ h2.sec{font:600 calc(4.4*var(--u))/1.4 Kanit,Anuphan;margin:calc(6*var(--u)) 0 c
 #menu1 .mb{position:relative}#ld{position:absolute;top:calc(3*var(--u));width:calc(66*var(--u));text-align:center;font:600 calc(3.8*var(--u))/2 Kanit,Anuphan;color:#fff;transition:opacity .3s}#ld.off{opacity:0;pointer-events:none}#ld i{display:block;height:calc(2.4*var(--u));background:#0009;border:1px solid #ffffff55;transform:skewX(-20deg)}#ld b{display:block;height:100%;width:0;background:linear-gradient(90deg,#3f8cff,#ff3d9b);transition:width .2s}
 /* ผลแพ้ชนะ */
 #result{background:none!important}#result>:not(.rbg,.dark){position:relative;z-index:2}
-.rbg,.dark{position:absolute;inset:0}.win .rbg{background:url(gfx/win.webp) 50% 78%/cover}.lose .rbg,.even .rbg{background:url(gfx/lose.webp) 50% 78%/cover}
+.rbg,.dark{position:absolute;inset:0}.win .rbg{background:url(Set-2/win.webp) 50% 78%/cover}.lose .rbg,.even .rbg{background:url(Set-2/lose.webp) 50% 78%/cover}
 #result.win.on .rbg{animation:rin 1.6s cubic-bezier(.2,.7,.2,1) both}@keyframes rin{from{transform:scale(1.18);filter:brightness(2.2)}to{transform:none;filter:none}}
 .win .dark{background:radial-gradient(circle at 50% 20%,#ffcf5a66,#0000 46%),linear-gradient(#0000 30%,#1a0420a6 55%,#1a0420cc)}
 .win h1{background:linear-gradient(#fffbe6,#ffd257 48%,#d98410 60%,#ffe9a3);-webkit-background-clip:text;background-clip:text;color:#0000!important;text-shadow:none!important;filter:drop-shadow(0 0 calc(3*var(--u)) #ffb020)}
@@ -420,13 +420,13 @@ h2.sec{font:600 calc(4.4*var(--u))/1.4 Kanit,Anuphan;margin:calc(6*var(--u)) 0 c
 .frm{filter:none}
 .glw,.foil,.glr{position:absolute;pointer-events:none}
 .glw{inset:0;background:center/100% 100% no-repeat;opacity:.55}
-.N .glw{background-image:url(gfx/glow-N.webp)}.R .glw{background-image:url(gfx/glow-R.webp)}.SR .glw{background-image:url(gfx/glow-SR.webp)}.SSR .glw{background-image:url(gfx/glow-SSR.webp)}.UR .glw{background-image:url(gfx/glow-UR.webp)}
+.N .glw{background-image:url(Set-2/glow-N.webp)}.R .glw{background-image:url(Set-2/glow-R.webp)}.SR .glw{background-image:url(Set-2/glow-SR.webp)}.SSR .glw{background-image:url(Set-2/glow-SSR.webp)}.UR .glw{background-image:url(Set-2/glow-UR.webp)}
 .foil{left:6.6%;right:6.6%;top:5%;bottom:16.2%;overflow:hidden;opacity:.5}
 .foil i,.foil b{position:absolute;inset:-60%;display:block}
 .SR .foil i{background:linear-gradient(112deg,#0000 38%,#c9a2ff55 46%,#ffffff70 50%,#8fa8ff55 54%,#0000 62%)}
 .SSR .foil i{background:linear-gradient(112deg,#0000 30%,#ffb84a50 41%,#fff3c890 48%,#ff4a5555 55%,#0000 66%)}
 .UR .foil i{background:repeating-linear-gradient(112deg,#ff3fa040 0,#ffd24a45 5%,#4affc040 10%,#3fa8ff50 15%,#b04dff48 20%,#ff3fa040 25%)}
-.foil b{background:url(gfx/glit.webp) 0 0/calc(34*var(--u));opacity:0}
+.foil b{background:url(Set-1/glit.webp) 0 0/calc(34*var(--u));opacity:0}
 .SSR .foil b{opacity:.45}.UR .foil b{opacity:.7}
 /* การ์ดเด่น: แสงมีชีวิต */
 :is(.big,.hs,.hero,.mvp) .card .glw{animation:nglow 2.4s ease-in-out infinite}
@@ -435,8 +435,8 @@ h2.sec{font:600 calc(4.4*var(--u))/1.4 Kanit,Anuphan;margin:calc(6*var(--u)) 0 c
 :is(.hs,.hero,.mvp) .card .foil i{animation:foilm 5.2s ease-in-out infinite alternate}
 @keyframes foilm{from{transform:translate(-26%,-6%)}to{transform:translate(26%,6%)}}
 :is(.hs,.hero,.mvp) .card .foil b{animation:twk 1.7s ease-in-out infinite alternate}@keyframes twk{to{opacity:.1;transform:translate(1.5%,1%)}}
-:is(.big,.hs,.hero,.mvp) :is(.SR,.SSR,.UR)::before{content:"";display:block;inset:-15% -20%;z-index:-1;opacity:.8;filter:none;border-radius:0;background:url(gfx/aura-SR.webp) center/100% 100%;animation:aura 2.4s ease-in-out infinite}
-:is(.big,.hs,.hero,.mvp) .SSR::before{background-image:url(gfx/aura-SSR.webp)}:is(.big,.hs,.hero,.mvp) .UR::before{background-image:url(gfx/aura-UR.webp)}
+:is(.big,.hs,.hero,.mvp) :is(.SR,.SSR,.UR)::before{content:"";display:block;inset:-15% -20%;z-index:-1;opacity:.8;filter:none;border-radius:0;background:url(Set-1/aura-SR.webp) center/100% 100%;animation:aura 2.4s ease-in-out infinite}
+:is(.big,.hs,.hero,.mvp) .SSR::before{background-image:url(Set-1/aura-SSR.webp)}:is(.big,.hs,.hero,.mvp) .UR::before{background-image:url(Set-1/aura-UR.webp)}
 @keyframes aura{0%,100%{opacity:.45;transform:scale(.97)}50%{opacity:1;transform:scale(1.03)}}
 /* การ์ดใบใหญ่ 3 มิติ */
 #bigC{position:relative;perspective:calc(230*var(--u))}
@@ -448,14 +448,14 @@ h2.sec{font:600 calc(4.4*var(--u))/1.4 Kanit,Anuphan;margin:calc(6*var(--u)) 0 c
 .glr i{position:absolute;inset:-70%;background:radial-gradient(circle at 50% 50%,#ffffff70 0,#ffffff22 14%,#0000 32%);transform:translate(calc(var(--mx)*32%),calc(var(--my)*32%))}
 #bigC.flip{animation:flipin .62s cubic-bezier(.2,.9,.25,1.08) both}@keyframes flipin{0%{transform:perspective(900px) rotateY(-100deg) scale(.55);filter:brightness(3)}60%{filter:brightness(1.5)}100%{transform:perspective(900px) rotateY(0) scale(1);filter:none}}
 #bigC{--ry:#7fb4ff}#bigC[data-r=SR]{--ry:#a45cff}#bigC[data-r=SSR]{--ry:#ffb63a}#bigC[data-r=UR]{--ry:#4fe0ff}
-.ray{position:absolute;z-index:-1;left:50%;top:50%;width:calc(170*var(--u));height:calc(170*var(--u));margin:calc(-85*var(--u)) 0 0 calc(-85*var(--u));background:var(--ry);-webkit-mask:url(gfx/rays.webp) center/100% 100%;mask:url(gfx/rays.webp) center/100% 100%;opacity:.5;animation:ray 34s linear infinite}
+.ray{position:absolute;z-index:-1;left:50%;top:50%;width:calc(170*var(--u));height:calc(170*var(--u));margin:calc(-85*var(--u)) 0 0 calc(-85*var(--u));background:var(--ry);-webkit-mask:url(Set-2/rays.webp) center/100% 100%;mask:url(Set-2/rays.webp) center/100% 100%;opacity:.5;animation:ray 34s linear infinite}
 .ray.r2{animation-duration:23s;animation-direction:reverse;opacity:.35}#bigC[data-r=UR] .r2{background:#ff4fc0;opacity:.55}#bigC[data-r=SSR] .r2{background:#ff3f90}#bigC[data-r=N] .ray{opacity:.16}
 @keyframes ray{to{transform:rotate(1turn)}}
 #bigC>u{position:absolute;z-index:3;width:calc(6*var(--u));height:calc(6*var(--u));margin:calc(-3*var(--u));pointer-events:none;background:radial-gradient(closest-side,#fff 0,#fff0 26%),linear-gradient(#0000 47%,#fff 49%,#fff 51%,#0000 53%),linear-gradient(90deg,#0000 47%,#fff 49%,#fff 51%,#0000 53%);-webkit-mask:radial-gradient(closest-side,#000,#0000);mask:radial-gradient(closest-side,#000,#0000);animation:stw 2.6s ease-in-out infinite}
 @keyframes stw{0%,55%,100%{opacity:0;transform:scale(.2) rotate(0)}76%{opacity:1;transform:scale(1) rotate(45deg)}}
 /* ช่องบนเวที: กรอบโลหะ 3 มิติ */
-.tile{border:calc(1.9*var(--u)) solid transparent;border-image:url(gfx/slot-b.webp) 54 fill/calc(4.2*var(--u))/0;border-radius:0;background-clip:padding-box!important;overflow:clip}
-.me-b .tile{border-image-source:url(gfx/slot-p.webp)}
+.tile{border:calc(1.9*var(--u)) solid transparent;border-image:url(Set-2/slot-b.webp) 54 fill/calc(4.2*var(--u))/0;border-radius:0;background-clip:padding-box!important;overflow:clip}
+.me-b .tile{border-image-source:url(Set-2/slot-p.webp)}
 .tile{border-image-slice:54}
 .tile.has::after,.tile.song::after{box-shadow:none;border-radius:0}
 .tile.has{box-shadow:0 0 calc(3.2*var(--u)) color-mix(in srgb,var(--k) 70%,#0000)}
@@ -464,7 +464,7 @@ h2.sec{font:600 calc(4.4*var(--u))/1.4 Kanit,Anuphan;margin:calc(6*var(--u)) 0 c
 .tile.hot{filter:brightness(1.7);box-shadow:0 0 calc(4*var(--u)) #fff}.tile.hot::after{box-shadow:none}
 .tile .v{bottom:calc(.3*var(--u))}
 /* ปุ่มโลหะเคลือบ */
-.play,#old-atkB{clip-path:none;background:url(gfx/btn-play.webp) center/100% 100% no-repeat}#old-atkB{background-image:url(gfx/btn-show.webp)}
+.play,#old-atkB{clip-path:none;background:url(Set-1/btn-play.webp) center/100% 100% no-repeat}#old-atkB{background-image:url(Set-1/btn-show.webp)}
 .play span,#old-atkB span,.play:active span,#old-atkB:active span{background:none;clip-path:none;text-shadow:0 1px 2px #5a0040,0 0 calc(2*var(--u)) #ff9fd8}
 .play:active,#old-atkB:active{filter:brightness(1.35)}
 .card.gc{filter:drop-shadow(0 calc(1*var(--u)) calc(1*var(--u)) #000a)}
@@ -492,7 +492,7 @@ h2.sec{font:600 calc(4.4*var(--u))/1.4 Kanit,Anuphan;margin:calc(6*var(--u)) 0 c
 /* ===== V4: กรอบโลหะแกะลายนูน ===== */
 .frm{left:-9%;right:-9%;top:-11.43%;bottom:-4.2%;width:auto;height:auto;background-size:100% 100%!important}
 .frm::after{content:"";position:absolute;inset:0;background:center/100% 100% no-repeat;opacity:0}
-:is(.big,.hs,.hero,.mvp) .SR .frm::after{background-image:url(gfx/frame-SR-b.webp)}:is(.big,.hs,.hero,.mvp) .SSR .frm::after{background-image:url(gfx/frame-SSR-b.webp)}:is(.big,.hs,.hero,.mvp) .UR .frm::after{background-image:url(gfx/frame-UR-b.webp)}
+:is(.big,.hs,.hero,.mvp) .SR .frm::after{background-image:url(Set-1/frame-SR-b.webp)}:is(.big,.hs,.hero,.mvp) .SSR .frm::after{background-image:url(Set-1/frame-SSR-b.webp)}:is(.big,.hs,.hero,.mvp) .UR .frm::after{background-image:url(Set-1/frame-UR-b.webp)}
 :is(.hs,.hero,.mvp) .frm::after{animation:relit 3.4s ease-in-out infinite alternate}@keyframes relit{to{opacity:1}}
 .big .frm::after{opacity:calc(.5 + var(--mx)*.6)}
 .glw{left:-9%;right:-9%;top:-11.43%;bottom:-4.2%;mix-blend-mode:screen}
@@ -597,7 +597,7 @@ h2.sec{font:600 calc(4.4*var(--u))/1.4 Kanit,Anuphan;margin:calc(6*var(--u)) 0 c
 [data-s=tour].page{grid-template-rows:auto minmax(0,1fr)}
 #tlist{display:grid;gap:calc(3*var(--u))}
 .stop{position:relative;display:grid;grid-template-columns:calc(15*var(--u)) minmax(0,1fr) auto;align-items:center;gap:calc(2.6*var(--u));height:calc(21*var(--u));padding:0 calc(4.6*var(--u)) 0 0;overflow:hidden;text-align:left;color:#fff;border-radius:calc(2.4*var(--u));box-shadow:inset 0 0 0 calc(.4*var(--u)) #ffffff38}
-.stop .pic{position:absolute;inset:0;z-index:-1;background:url(gfx/arena.webp) 50% 26%/115%;filter:hue-rotate(var(--h)) saturate(var(--s)) brightness(1.25)}
+.stop .pic{position:absolute;inset:0;z-index:-1;background:url(Set-1/arena.webp) 50% 26%/115%;filter:hue-rotate(var(--h)) saturate(var(--s)) brightness(1.25)}
 .stop{isolation:isolate}.stop::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0a0508f0 6%,#0a0508b0 52%,#0a050855)}
 .stop .no{font:400 calc(12*var(--u))/1 Knewave;text-align:center;text-shadow:0 0 calc(1*var(--u)) #ff4fae,0 0 calc(4*var(--u)) #ff2030}
 .nm2 b{display:block;font:700 calc(5*var(--u))/1.3 Kanit,Anuphan;text-shadow:0 1px 4px #000}.nm2 small{font:500 calc(3.6*var(--u))/1.35 Anuphan;color:#e4d8ff;text-shadow:0 1px 3px #000}
@@ -623,22 +623,22 @@ h2.sec{font:600 calc(4.4*var(--u))/1.4 Kanit,Anuphan;margin:calc(6*var(--u)) 0 c
 .gsum{display:block;margin-top:calc(1*var(--u));opacity:.95}.gsum i,.fitl i{display:inline-block;font-style:normal;font-weight:700;padding:0 calc(1.8*var(--u));margin-left:calc(1.2*var(--u));border-radius:99em;color:#fff;background:color-mix(in srgb,var(--gc) 62%,#0a0616);box-shadow:inset 0 0 0 calc(.25*var(--u)) var(--gc)}
 .info .fitl{margin-top:calc(1.6*var(--u));text-align:center}
 
-/* สีกรอบ = แนวเพลง (gfx/f-<แนว>-<ระดับ>.webp จาก tools/mk_genre_frames.py) */
+/* สีกรอบ = แนวเพลง (f-<แนว>-<ระดับ>.webp จาก tools/mk_genre_frames.py) */
 .card:has(>.frm.g-rock){--gc:#ff4a3a;--r1:#ff4a3a}
-.R>.frm.g-rock,:is(.big,.hs,.hero,.mvp) .R>.frm.g-rock::after{background-image:url(gfx/f-rock-R.webp)}.SR>.frm.g-rock,:is(.big,.hs,.hero,.mvp) .SR>.frm.g-rock::after{background-image:url(gfx/f-rock-SR.webp)}.SSR>.frm.g-rock,:is(.big,.hs,.hero,.mvp) .SSR>.frm.g-rock::after{background-image:url(gfx/f-rock-SSR.webp)}.UR>.frm.g-rock,:is(.big,.hs,.hero,.mvp) .UR>.frm.g-rock::after{background-image:url(gfx/f-rock-UR.webp)}
+.R>.frm.g-rock,:is(.big,.hs,.hero,.mvp) .R>.frm.g-rock::after{background-image:url(Set-1/f-rock-R.webp)}.SR>.frm.g-rock,:is(.big,.hs,.hero,.mvp) .SR>.frm.g-rock::after{background-image:url(Set-1/f-rock-SR.webp)}.SSR>.frm.g-rock,:is(.big,.hs,.hero,.mvp) .SSR>.frm.g-rock::after{background-image:url(Set-1/f-rock-SSR.webp)}.UR>.frm.g-rock,:is(.big,.hs,.hero,.mvp) .UR>.frm.g-rock::after{background-image:url(Set-1/f-rock-UR.webp)}
 .card:has(>.frm.g-acoustic){--gc:#ffb347;--r1:#ffb347}
-.R>.frm.g-acoustic,:is(.big,.hs,.hero,.mvp) .R>.frm.g-acoustic::after{background-image:url(gfx/f-acoustic-R.webp)}.SR>.frm.g-acoustic,:is(.big,.hs,.hero,.mvp) .SR>.frm.g-acoustic::after{background-image:url(gfx/f-acoustic-SR.webp)}.SSR>.frm.g-acoustic,:is(.big,.hs,.hero,.mvp) .SSR>.frm.g-acoustic::after{background-image:url(gfx/f-acoustic-SSR.webp)}.UR>.frm.g-acoustic,:is(.big,.hs,.hero,.mvp) .UR>.frm.g-acoustic::after{background-image:url(gfx/f-acoustic-UR.webp)}
+.R>.frm.g-acoustic,:is(.big,.hs,.hero,.mvp) .R>.frm.g-acoustic::after{background-image:url(Set-1/f-acoustic-R.webp)}.SR>.frm.g-acoustic,:is(.big,.hs,.hero,.mvp) .SR>.frm.g-acoustic::after{background-image:url(Set-1/f-acoustic-SR.webp)}.SSR>.frm.g-acoustic,:is(.big,.hs,.hero,.mvp) .SSR>.frm.g-acoustic::after{background-image:url(Set-1/f-acoustic-SSR.webp)}.UR>.frm.g-acoustic,:is(.big,.hs,.hero,.mvp) .UR>.frm.g-acoustic::after{background-image:url(Set-1/f-acoustic-UR.webp)}
 .card:has(>.frm.g-pop){--gc:#4fb8ff;--r1:#4fb8ff}
-.R>.frm.g-pop,:is(.big,.hs,.hero,.mvp) .R>.frm.g-pop::after{background-image:url(gfx/f-pop-R.webp)}.SR>.frm.g-pop,:is(.big,.hs,.hero,.mvp) .SR>.frm.g-pop::after{background-image:url(gfx/f-pop-SR.webp)}.SSR>.frm.g-pop,:is(.big,.hs,.hero,.mvp) .SSR>.frm.g-pop::after{background-image:url(gfx/f-pop-SSR.webp)}.UR>.frm.g-pop,:is(.big,.hs,.hero,.mvp) .UR>.frm.g-pop::after{background-image:url(gfx/f-pop-UR.webp)}
+.R>.frm.g-pop,:is(.big,.hs,.hero,.mvp) .R>.frm.g-pop::after{background-image:url(Set-1/f-pop-R.webp)}.SR>.frm.g-pop,:is(.big,.hs,.hero,.mvp) .SR>.frm.g-pop::after{background-image:url(Set-1/f-pop-SR.webp)}.SSR>.frm.g-pop,:is(.big,.hs,.hero,.mvp) .SSR>.frm.g-pop::after{background-image:url(Set-1/f-pop-SSR.webp)}.UR>.frm.g-pop,:is(.big,.hs,.hero,.mvp) .UR>.frm.g-pop::after{background-image:url(Set-1/f-pop-UR.webp)}
 .card:has(>.frm.g-lukthung){--gc:#4fd07a;--r1:#4fd07a}
-.R>.frm.g-lukthung,:is(.big,.hs,.hero,.mvp) .R>.frm.g-lukthung::after{background-image:url(gfx/f-lukthung-R.webp)}.SR>.frm.g-lukthung,:is(.big,.hs,.hero,.mvp) .SR>.frm.g-lukthung::after{background-image:url(gfx/f-lukthung-SR.webp)}.SSR>.frm.g-lukthung,:is(.big,.hs,.hero,.mvp) .SSR>.frm.g-lukthung::after{background-image:url(gfx/f-lukthung-SSR.webp)}.UR>.frm.g-lukthung,:is(.big,.hs,.hero,.mvp) .UR>.frm.g-lukthung::after{background-image:url(gfx/f-lukthung-UR.webp)}
+.R>.frm.g-lukthung,:is(.big,.hs,.hero,.mvp) .R>.frm.g-lukthung::after{background-image:url(Set-1/f-lukthung-R.webp)}.SR>.frm.g-lukthung,:is(.big,.hs,.hero,.mvp) .SR>.frm.g-lukthung::after{background-image:url(Set-1/f-lukthung-SR.webp)}.SSR>.frm.g-lukthung,:is(.big,.hs,.hero,.mvp) .SSR>.frm.g-lukthung::after{background-image:url(Set-1/f-lukthung-SSR.webp)}.UR>.frm.g-lukthung,:is(.big,.hs,.hero,.mvp) .UR>.frm.g-lukthung::after{background-image:url(Set-1/f-lukthung-UR.webp)}
 .card:has(>.frm.g-morlam){--gc:#c07bff;--r1:#c07bff}
-.R>.frm.g-morlam,:is(.big,.hs,.hero,.mvp) .R>.frm.g-morlam::after{background-image:url(gfx/f-morlam-R.webp)}.SR>.frm.g-morlam,:is(.big,.hs,.hero,.mvp) .SR>.frm.g-morlam::after{background-image:url(gfx/f-morlam-SR.webp)}.SSR>.frm.g-morlam,:is(.big,.hs,.hero,.mvp) .SSR>.frm.g-morlam::after{background-image:url(gfx/f-morlam-SSR.webp)}.UR>.frm.g-morlam,:is(.big,.hs,.hero,.mvp) .UR>.frm.g-morlam::after{background-image:url(gfx/f-morlam-UR.webp)}
+.R>.frm.g-morlam,:is(.big,.hs,.hero,.mvp) .R>.frm.g-morlam::after{background-image:url(Set-1/f-morlam-R.webp)}.SR>.frm.g-morlam,:is(.big,.hs,.hero,.mvp) .SR>.frm.g-morlam::after{background-image:url(Set-1/f-morlam-SR.webp)}.SSR>.frm.g-morlam,:is(.big,.hs,.hero,.mvp) .SSR>.frm.g-morlam::after{background-image:url(Set-1/f-morlam-SSR.webp)}.UR>.frm.g-morlam,:is(.big,.hs,.hero,.mvp) .UR>.frm.g-morlam::after{background-image:url(Set-1/f-morlam-UR.webp)}
 .card:has(>.frm.g-any){--gc:#c9d2ea;--r1:#c9d2ea}
-.R>.frm.g-any,:is(.big,.hs,.hero,.mvp) .R>.frm.g-any::after{background-image:url(gfx/f-any-R.webp)}.SR>.frm.g-any,:is(.big,.hs,.hero,.mvp) .SR>.frm.g-any::after{background-image:url(gfx/f-any-SR.webp)}.SSR>.frm.g-any,:is(.big,.hs,.hero,.mvp) .SSR>.frm.g-any::after{background-image:url(gfx/f-any-SSR.webp)}
+.R>.frm.g-any,:is(.big,.hs,.hero,.mvp) .R>.frm.g-any::after{background-image:url(Set-1/f-any-R.webp)}.SR>.frm.g-any,:is(.big,.hs,.hero,.mvp) .SR>.frm.g-any::after{background-image:url(Set-1/f-any-SR.webp)}.SSR>.frm.g-any,:is(.big,.hs,.hero,.mvp) .SSR>.frm.g-any::after{background-image:url(Set-1/f-any-SSR.webp)}
 .frm[class*=g-]::after{mix-blend-mode:screen}
-.R>.glw,.SR>.glw,.SSR>.glw,.UR>.glw{background:var(--gc)!important;-webkit-mask:url(gfx/glow-R.webp) center/100% 100% no-repeat;mask:url(gfx/glow-R.webp) center/100% 100% no-repeat}
-.SR>.glw{-webkit-mask-image:url(gfx/glow-SR.webp);mask-image:url(gfx/glow-SR.webp)}.SSR>.glw{-webkit-mask-image:url(gfx/glow-SSR.webp);mask-image:url(gfx/glow-SSR.webp)}.UR>.glw{-webkit-mask-image:url(gfx/glow-UR.webp);mask-image:url(gfx/glow-UR.webp)}
+.R>.glw,.SR>.glw,.SSR>.glw,.UR>.glw{background:var(--gc)!important;-webkit-mask:url(Set-2/glow-R.webp) center/100% 100% no-repeat;mask:url(Set-2/glow-R.webp) center/100% 100% no-repeat}
+.SR>.glw{-webkit-mask-image:url(Set-2/glow-SR.webp);mask-image:url(Set-2/glow-SR.webp)}.SSR>.glw{-webkit-mask-image:url(Set-2/glow-SSR.webp);mask-image:url(Set-2/glow-SSR.webp)}.UR>.glw{-webkit-mask-image:url(Set-2/glow-UR.webp);mask-image:url(Set-2/glow-UR.webp)}
 .chips button i{display:inline-block;width:calc(2.7*var(--u));height:calc(2.7*var(--u));border-radius:50%;margin-right:calc(1.5*var(--u));background:var(--gc);box-shadow:0 0 calc(1.6*var(--u)) var(--gc)}
 /* การ์ดเครื่องดนตรี: ภาพเวทีเต็มใบ ต่อพื้นด้วยเงาสะท้อน */
 .gc .in>img.g,.big .gc .in>img.g{left:-4%!important;width:108%!important;height:auto!important;aspect-ratio:1;top:0!important;transform:none!important}

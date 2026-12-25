@@ -15,9 +15,9 @@ let L=[];   // แสงวาบตรงจุดปะทะ
 const beamC={};function beam(col){if(beamC[col])return beamC[col];const c=document.createElement('canvas');c.width=128;c.height=512;const g=c.getContext('2d'),y=g.createLinearGradient(0,0,0,512);y.addColorStop(0,col);y.addColorStop(.25,col+'99');y.addColorStop(1,col+'00');g.filter='blur(7px)';g.fillStyle=y;g.beginPath();g.moveTo(59,0);g.lineTo(69,0);g.lineTo(112,512);g.lineTo(16,512);g.fill();return beamC[col]=c}
 const BEAMS=[[.06,'#ff2fa0',.16,0],[.26,'#3f7dff',-.05,1.7],[.44,'#9a4dff',.12,3.1],[.6,'#ff4fb0',-.14,4.4],[.78,'#2f9bff',.04,5.6],[.95,'#b04dff',-.2,.9]];
 /* ---------- เอฟเฟกต์ภาพเคลื่อนไหว ---------- */
-/* ไฟล์ gfx/fb-*.webp เป็นภาพขาวดำจากการจำลองไฟ ควัน และอนุภาค (ครึ่งบน = ความร้อน ครึ่งล่าง = ควัน) ย้อมสีตอนเล่น */
+/* ไฟล์ fb-*.webp เป็นภาพขาวดำจากการจำลองไฟ ควัน และอนุภาค (ครึ่งบน = ความร้อน ครึ่งล่าง = ควัน) ย้อมสีตอนเล่น */
 const FB={boom:[24,6,256,256,2],comet:[16,4,256,128,2],heal:[24,6,256,256,1],shock:[16,4,256,256,1],charge:[16,4,256,256,1],shield:[12,4,256,256,1]},FBI={},TINT=new Map();
-const fbLoad=()=>Promise.all(Object.keys(FB).map(n=>FBI[n]||new Promise(r=>{const i=new Image();i.onload=()=>{FBI[n]=i;r()};i.onerror=r;i.src=`gfx/fb-${n}.webp`})));
+const fbLoad=()=>Promise.all(Object.keys(FB).map(n=>FBI[n]||new Promise(r=>{const i=new Image();i.onload=()=>{FBI[n]=i;r()};i.onerror=r;i.src=F_(`fb-${n}.webp`)})));
 const hex=c=>{c=c.slice(1);if(c.length===3)c=[...c].map(x=>x+x).join('');return[0,2,4].map(i=>parseInt(c.slice(i,i+2),16))};
 function tint(n,col,sc=1){const key=n+col+sc;let t=TINT.get(key);if(t){TINT.delete(key);TINT.set(key,t);return t}const im=FBI[n];if(!im)return null;
   const[,c,w,h,k]=FB[n],lo=G.dataset.fx==='s'?.5:1,s=sc*lo,cw_=c*w*s,ch=im.naturalHeight*s,a=document.createElement('canvas');a.width=cw_;a.height=ch;const g=a.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,cw_,ch);const H2=ch/k,src=g.getImageData(0,0,cw_,ch).data,o=g.createImageData(cw_,H2),d=o.data;
@@ -59,7 +59,7 @@ function stage(){const r=G.getBoundingClientRect();if(!r.width)return;W=G.client
   for(const c of[$('bg'),cw,cv]){c.width=W*D;c.height=H*D;c.getContext('2d').setTransform(D,0,0,D,0,0)}
   const g=$('bg').getContext('2d'),lin=(y0,y1,...s)=>{const q=g.createLinearGradient(0,y0,0,y1);s.forEach(([o,c])=>q.addColorStop(o,c));return q};
   const o=at($('opRow')),m=at($('meRow')),hd=at($('hand'));midY=at($('mid')).y;const T=o.y-o.h/2-U*5,Bt=hd.y-hd.h/2+U*4;
-  g.clearRect(0,0,W,H);   // ฉากหลังเป็นภาพ gfx/arena.webp ใน CSS ชั้นนี้วาดเฉพาะช่องวางการ์ดและคนดู
+  g.clearRect(0,0,W,H);   // ฉากหลังเป็นภาพ Set-1/arena.webp ใน CSS ชั้นนี้วาดเฉพาะช่องวางการ์ดและคนดู
   // crowd silhouettes
   const heads=(y,s,n,col)=>{g.fillStyle=col;for(let i=0;i<=n;i++){const x=(i+(Math.sin(i*7.3)*.3))*W/n,dy=Math.sin(i*4.1)*s*.5;g.beginPath();g.arc(x,y+dy,s,0,7);g.fill();g.beginPath();g.ellipse(x,y+dy+s*2.5,s*1.9,s*1.9,0,0,7);g.fill()}g.fillRect(0,y+s*2,W,H)};
   heads(Bt+U*9,U*2.4,15,'#0d0a2ae6');heads(Bt+U*17,U*3.4,11,'#05041a');

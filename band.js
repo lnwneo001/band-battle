@@ -1,6 +1,6 @@
 /* กฎเกมประชันวง ไม่รู้จักหน้าจอ แต่ละขั้นส่ง event ให้ ui.js เล่นเอฟเฟกต์ */
 const RULES = { fans:5000, pool:10000, rounds:10, energy:3, energyMax:10, plays:3, hand:4, handMax:7, change:2, combo:[0,0,.1,.2,.3], mix:.25, mixDraw:1, tired:.1, tiredMax:.4, min:100, gauge:100, life:3, draw:2, gaugeUp:18, gaugeLoss:32, finale:9, finaleMul:1.5 };
-/* mix, mixDraw = เปลี่ยนไปเพลงคนละแนว ได้พลังโชว์รอบนั้นเพิ่ม และหยิบเครื่องดนตรีของแนวใหม่จาก Deck กี่ใบ, combo = โบนัสพลังโชว์เมื่อเข้าแนว 0-4 ชิ้น (ครบ 4 ได้พลังพิเศษของแนวใน data/genre.js เพิ่ม)
+/* mix, mixDraw = เปลี่ยนไปเพลงคนละแนว ได้พลังโชว์รอบนั้นเพิ่ม และหยิบเครื่องดนตรีของแนวใหม่จาก Deck กี่ใบ, combo = โบนัสพลังโชว์เมื่อเข้าแนว 0-4 ชิ้น (ครบ 4 ได้พลังพิเศษของแนวใน Set-1/genre.js เพิ่ม)
    life = อุปกรณ์และทีมงานอยู่บนเวทีกี่รอบ (นับลงหลังโชว์), draw = จั่วกี่ใบต่อรอบ
    gaugeUp = เกจฮุกต่อรอบ, gaugeLoss = เสียแฟนคลับกี่คนได้เกจ 1, finale = รอบที่เริ่มไฟนอลโชว์ พลังโชว์ทั้งสองวงคูณ finaleMul */
 const INST = ['guitar','bass','drum','key'];
@@ -64,7 +64,7 @@ function* play(g,s,id,at) {   // at = ช่องทีมงาน 0/1 ถ้�
   yield { t:'place', s, k:slot, c, pair:!!INST.includes(slot)&&fits(g,s,id) };
   const now=combo(g,s); if (now>was&&now>1) yield { t:'combo', s, n:now, G:genreOf(g,s) };
 }
-/* ค่าท่อนฮุก ปรับสมดุลที่นี่ที่เดียว (ข้อความบนการ์ดอยู่ใน data/gear.js: HOOK) */
+/* ค่าท่อนฮุก ปรับสมดุลที่นี่ที่เดียว (ข้อความบนการ์ดอยู่ใน Set-1/gear.js: HOOK) */
 const HK = { burn:700, heal:900, steal:750, stealGauge:30, weaken:.25, weakFlat:250, guard:1100, guardFlat:300, boost:1, drawMul:.35, energyFlat:480, pain:120, pierce:200, grow:150, regen:230, meet:650 };
 const KIND_CREW = k => k==='cam'||k==='light'||k==='mixer';
 function* change(g,s,n) { const p=g[s], old=genreOf(g,s); if (n===p.song||cannotSong(g,s)) return; p.energy-=changeCost(g,s); p.song=n; p.tired=0; p.changed=true; yield { t:'song', s, c:songOf(g,s) };
