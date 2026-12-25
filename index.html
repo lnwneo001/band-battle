@@ -2,9 +2,10 @@
 <html lang="th"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Music Band Battle</title>
+<meta name="description" content="เกมการ์ดประชันวงดนตรี เลือกวง เลือกเพลง แล้วขึ้นเวทีแย่งแฟนคลับ">
 <meta name="claude:search" content="Prototype of a portrait card battler in Thai where two bands duel on a neon concert stage, one against a bot. Choose one of two AI music artists, pick three of their songs as heroes, then play guitar, bass, drum, keyboard, camera and light cards around them, fill the hook gauge and perform to win fans over ten rounds. Has setlist, stage and result screens. A battle of the bands card game.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Anuphan:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css"></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Mitr:wght@500;700&family=Chonburi&family=Pattaya&family=Prompt:wght@500;700&family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Anuphan:wght@400;500;600&family=KoHo:ital,wght@0,700;1,700&family=Knewave&display=swap">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="themes.css"></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-atk" viewBox="0 0 24 24"><path fill="currentColor" d="M21 2 10 9.500 6.800 6.500 4.500 9l3 3L3 17.500 6.500 21l5.500-4.500 3 3 2.500-2.300L14.500 14z"/></symbol>
 <symbol id="i-def" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.500 21 5v7c0 5.300-3.700 8.900-9 10.700C6.700 20.900 3 17.300 3 12V5z"/></symbol>
@@ -13,48 +14,46 @@
 <symbol id="i-bot" viewBox="0 0 48 48"><path fill="#16305f" d="M0 0h48v48H0z"/><path fill="#0b1836" d="M6 48c1-9 8-13 18-13s17 4 18 13z"/><path fill="#7fb4ff" d="M23 6h2v7h-2z"/><circle cx="24" cy="6" r="2.600" fill="#dbe9ff"/><rect x="10" y="12" width="28" height="23" rx="8" fill="#a9c9ff"/><path d="M10 26h28v1a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8z" fill="#6d9bec"/><rect x="14" y="17" width="20" height="10" rx="5" fill="#081228"/><path d="M17.500 22h3l1.500-3 2 6 1.500-3h5" stroke="#4fe0ff" stroke-width="1.800" fill="none"/></symbol>
 </svg>
 <div id="wrap">
-<img class="amb" src="art/maimeejai.jpg" alt="">
-<main id="game" data-screen="set">
-<canvas id="bg"></canvas>
-<i class="beam" style="left:-4%;--a:-24deg;--b:-8deg;background:linear-gradient(#5f8dff,#5f8dff00 85%)"></i>
-<i class="beam" style="left:20%;--a:14deg;--b:-6deg;animation-duration:9s;background:linear-gradient(#a45cff,#a45cff00 85%)"></i>
-<i class="beam" style="left:52%;--a:-12deg;--b:8deg;animation-duration:8s;background:linear-gradient(#a45cff,#a45cff00 85%)"></i>
-<i class="beam" style="left:78%;--a:24deg;--b:8deg;background:linear-gradient(#ff4fa0,#ff4fa000 85%)"></i>
+<img class="amb" src="gfx/arena.webp" alt="">
+<main id="game" data-screen="title">
+<div id="arena"></div><canvas id="bg"></canvas>
+
 <canvas id="crowd"></canvas>
-<section class="scr page on" data-s="set"><div class="top"><h1>เลือกวงและ 3 เพลง</h1><button class="sp btn" data-open="how" style="font-size:calc(3.8*var(--u));color:#fff">วิธีเล่น</button></div>
-<div><div id="teams"></div><p id="pas"></p><div class="set3" id="set3"></div><div class="chips" id="chips"></div></div><div class="scroll"><div class="grid" id="pool"></div></div>
+<section class="scr on" id="menu1" data-s="title"><div class="tw"><i class="tbm" style="left:6cqw;--a:-22deg;--b:12deg"></i><i class="tbm" style="left:68cqw;--a:22deg;--b:-12deg;animation-delay:-3s"></i><div class="tpv" aria-hidden="true"><div id="hero"></div></div><canvas id="tfx" aria-hidden="true"></canvas><h1 class="tlg"><img src="gfx/title-logo.webp" alt="AI Music Band Battle"></h1><div class="tch"><span id="tcn"></span><div id="tcl" role="group" aria-label="ช่องที่เข้าร่วม"></div></div></div><div class="mb"><button class="play" id="tourB"><span>ทัวร์คอนเสิร์ต</span></button><div id="ld"><i><b id="ldb"></b></i><span id="ldt">กำลังเตรียมเวที</span></div><div class="g2 tb"><button class="btn" id="go">เล่นอิสระ</button><button class="btn" data-open="how">วิธีเล่น</button></div></div></section>
+<section class="scr page" data-s="tour"><div class="top"><button class="bk" id="tback" aria-label="กลับ"></button><h1>ทัวร์คอนเสิร์ต</h1><span class="sp tsum"><i></i><b id="tsum">0/24</b></span></div><div class="scroll"><div id="tlist"></div></div></section>
+<section class="scr page" data-s="set"><div class="top"><button class="bk" id="sback" aria-label="กลับ"></button><h1 id="setH">เลือกวงและ 3 เพลง</h1><button class="sp btn" data-open="how" style="font-size:calc(3.8*var(--u));color:#fff">วิธีเล่น</button><button class="btn ico" id="cfgB" data-open="cfg" aria-label="ตั้งค่า"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.200 2h3.600l.5 2.700 1.700.7 2.300-1.600 2.500 2.500-1.600 2.300.7 1.700 2.700.5v3.600l-2.700.5-.7 1.700 1.600 2.300-2.500 2.500-2.300-1.600-1.700.7-.5 2.700h-3.600l-.5-2.700-1.700-.7-2.300 1.600-2.500-2.500 1.600-2.300-.7-1.700-2.700-.5v-3.600l2.700-.5.7-1.700-1.600-2.300 2.500-2.500 2.300 1.600 1.700-.7zM12 8.400a3.600 3.600 0 1 0 0 7.200 3.600 3.600 0 0 0 0-7.200z"/></svg></button></div>
+<div class="hd"><div id="goal"></div><div class="dd" id="dd"><button id="teamB" aria-haspopup="listbox" aria-expanded="false" aria-controls="teams"></button><div id="teams" role="listbox" aria-label="เลือกวง"></div></div><p id="pas"></p><div class="set3" id="set3"></div><div class="chips" id="chips"></div></div><div class="scroll"><div class="grid" id="pool"></div></div>
 <div class="bar2"><button class="play" id="start"><span>ขึ้นเวที</span></button></div></section>
-<section class="scr" id="battle" data-s="battle">
-<header class="hud op" id="opHud">
-<div class="ava"><svg><use href="#i-bot"/></svg></div>
-<div><div class="who">วงของ BOT</div><div class="fans"><svg><use href="#i-fan"/></svg><span id="opFans">6,400</span></div><div class="bar"><i id="opBar"></i></div></div>
-<div class="right"><div class="backs" id="opHand" aria-label="การ์ดในมือคู่แข่ง"></div><button id="menuB" aria-label="เมนู"><i></i></button></div>
-</header>
-<section class="band op-b" id="opRow" aria-label="เวทีคู่แข่ง"></section>
-<section id="mid"><div id="turn" aria-live="polite">เทิร์นของคุณ</div>
-<div id="emb"><svg viewBox="0 0 100 76" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="hg" x1="0" x2="1"><stop stop-color="#3f6dff"/><stop offset=".5" stop-color="#8a35ff"/><stop offset="1" stop-color="#ff3d8b"/></linearGradient></defs><path d="M50 74C18 53 4 40 4 23A21 21 0 0 1 47 15l-5 10 10 8-8 10 9 9-6 9z" fill="#150d33" stroke="#74a4ff" stroke-width="3"/><path d="M52 73C83 53 96 40 96 23A21 21 0 0 0 53 14l-5 11 10 8-8 10 9 9-7 10z" fill="#33092b" stroke="#ff6bab" stroke-width="3"/></svg><small>รอบ</small><b><i id="rd">5</i><span>/10</span></b></div>
-<div>ลงการ์ด <b id="plays">0/3</b></div></section>
-<section class="band me-b" id="meRow" aria-label="เวทีของคุณ"></section>
-<section class="hud me" id="meHud">
-<div class="ava"><img src="art/logo.jpg" alt="TKTT SadLab"></div>
-<div><div class="fans"><svg><use href="#i-fan"/></svg><span id="meFans">7,250</span></div><div class="bar"><i id="meBar"></i></div><div class="en" id="en" role="img"></div></div>
-<button id="atkB"><span>โชว์</span></button>
-</section>
-<section id="hand" aria-label="การ์ดในมือ"></section><div id="hint"></div></section>
+<section class="scr" id="battle" data-s="battle"><div class="xbg"></div><div class="xex" id="xex"></div>
+<header class="xhp xop" id="opHud"><img class="xav" alt=""><div class="xt"><div class="xn"><span class="who"></span><b id="opFans"></b></div><div class="xb"><i id="opBar"></i></div></div></header>
+<button id="menuB" aria-label="เมนู"><i></i></button><span id="opHand" aria-label="การ์ดในมือคู่แข่ง"></span>
+<section class="xrow" id="opRow" aria-label="เวทีคู่แข่ง"></section>
+<section class="xrow" id="meRow" aria-label="เวทีของคุณ"></section>
+<div class="xrd" id="emb"><b id="rd">1</b>/10</div><div class="xin" id="mid"><div id="turn" aria-live="polite"></div><div>ลงการ์ด <b id="plays">0/3</b></div></div>
+<section class="xhp xme" id="meHud"><img class="xav" alt=""><div class="xt"><div class="xn"><span class="who"></span><b id="meFans"></b></div><div class="xb"><i id="meBar"></i></div><div class="xen" id="en" role="img"></div></div></section>
+<button class="xgo" id="atkB"><span>โชว์</span></button>
+<section id="hand" class="xhand" aria-label="การ์ดในมือ"></section><div id="hint"></div></section>
 <section class="scr" id="result" data-s="result"></section>
-<div id="cut"><div class="pl"><div><img alt=""></div></div><p></p></div><div id="combo"></div><div id="banner"></div>
-<canvas id="fx"></canvas>
+<div id="lights"><i></i><i></i><i></i><i></i><i></i></div><div id="flash"></div><div id="cut"><div class="pl"><div><img alt=""></div></div><p></p></div><div id="combo"></div><div id="banner"></div>
+<canvas id="fxg" aria-hidden="true"></canvas><canvas id="fx"></canvas><div id="wipe"></div>
 <div class="ov" id="det" role="dialog" aria-label="รายละเอียดการ์ด"><div class="big" id="bigC"></div><div class="btns" id="detB"></div></div>
 <div class="ov" id="how" role="dialog" aria-label="วิธีเล่น"><div class="panel wide"><h2>ประชันวง</h2><ul class="how">
+<li><b>ทัวร์คอนเสิร์ต</b> ชนะทีละเวทีเพื่อเปิดเวทีถัดไป เวทีละ 3 ดาว เล่นซ้ำเก็บดาวเพิ่มได้</li>
 <li><b>เพลงคือ Hero</b> เลือก 3 เพลง เล่นทีละเพลงกลางเวที เปลี่ยนได้รอบละครั้ง ใช้ 2 พลังงาน เล่นเพลงเดิมนาน ๆ คนดูเริ่มชิน พลังของเพลงลดรอบละ 10%</li>
-<li><b>ตั้งวง</b> ลงการ์ดรอบละไม่เกิน 3 ใบ กีตาร์เพิ่มพลังโชว์ เบสเพิ่มทั้งวง กลองป้องกัน คีย์บอร์ดฟื้นฟู ทีมงานลงได้ 2 ช่อง</li>
-<li><b>โชว์</b> สองวงเล่นพร้อมกัน พลังโชว์ลบการป้องกัน คือแฟนคลับที่อีกฝ่ายเสีย</li>
-<li><b>ครบวง</b> มีเครื่องดนตรีครบ 4 ชนิด พลังโชว์ +30%</li>
-<li><b>คู่ใจ</b> เครื่องดนตรีที่เข้ากับเพลงมีผลแรงขึ้น 50%</li>
+<li><b>ตั้งวง</b> ลงการ์ดรอบละไม่เกิน 3 ใบ กีตาร์เพิ่มพลังโชว์ เบสเพิ่มทั้งวง กลองป้องกัน คีย์บอร์ด แคน และแอคคอร์เดียนเรียกแฟนเพิ่ม ทีมงานลงได้ 2 ช่อง</li>
+<li><b>อยู่ 3 รอบ</b> อุปกรณ์และทีมงานอยู่บนเวทีใบละ 3 รอบ เลขมุมช่องคือรอบที่เหลือ กะพริบแดงคือรอบสุดท้าย ลงใบใหม่ทับได้ทุกเมื่อ จั่วการ์ดรอบละ 2 ใบ</li>
+<li><b>โชว์</b> สองวงเล่นพร้อมกัน แฟนทั้งสนามมี 10,000 คน เริ่มแบ่งกันครึ่งต่อครึ่ง พลังโชว์ลบการป้องกันคือแฟนที่แย่งมาจากอีกฝั่ง ฝั่งหนึ่งได้เท่าไร อีกฝั่งเสียเท่านั้น</li>
+<li><b>แนวเพลง</b> มี 5 แนว ร็อก อะคูสติก ป๊อป ลูกทุ่ง หมอลำ เครื่องดนตรีใน Deck จัดตามแนวของ 3 เพลงที่เลือก สีกรอบการ์ดคือแนว แดงร็อก ส้มอะคูสติก ฟ้าป๊อป เขียวลูกทุ่ง ม่วงหมอลำ ส่วนกรอบเงินใช้ได้หลายแนวหรือไม่ขึ้นกับแนว แตะที่เพลงเพื่อดูว่าเข้ากับเครื่องดนตรีอะไร</li>
+<li><b>คอมโบเข้าแนว</b> เครื่องดนตรีบนเวทีเข้าแนวเพลงที่เล่นอยู่ 2 ชิ้น พลังโชว์ +10% 3 ชิ้น +20% ครบ 4 ชิ้น +30% และได้พลังพิเศษของแนวนั้น</li>
+<li><b>เปลี่ยนแนว</b> เปลี่ยนไปเพลงคนละแนว พลังโชว์รอบนั้น +25% และหยิบเครื่องดนตรีของแนวใหม่จาก Deck 1 ใบ</li>
 <li><b>ท่อนฮุก</b> เกจเต็มเร็วขึ้นเมื่อเสียแฟนคลับ เต็มแล้วกดที่เกจใต้เพลง</li>
-<li><b>พลังประจำวง</b> HEARTBREAK แฟนคลับเหลือไม่เกิน 5,000 พลังโชว์ +10% ส่วน LOVE SIGNAL ฟื้นฟูแฟนคลับ 50 หลังโชว์ทุกรอบ</li>
-<li><b>ชนะ</b> แฟนคลับคู่แข่งเหลือ 0 หรือมีมากกว่าเมื่อจบ 10 รอบ</li></ul><div class="btns"><button class="btn p" data-close>เข้าใจแล้ว</button></div></div></div>
-<div class="ov" id="pause" role="dialog" aria-label="พักเวที"><div class="panel"><h2>พักเวที</h2><p>ต้นแบบกฎใหม่ ค่าพลังทั้งหมดเป็นค่าตัวอย่าง</p><div class="g2"><button class="btn" data-open="how">วิธีเล่น</button><button class="btn" id="quit">เลือกเพลงใหม่</button></div><div class="btns"><button class="btn p" data-close>เล่นต่อ</button></div></div></div>
+<li><b>ไฟนอลโชว์</b> รอบ 9 และ 10 พลังโชว์ทั้งสองวง +50% เก็บการ์ดแรงกับท่อนฮุกไว้ปล่อยช่วงนี้</li>
+<li><b>พลังประจำวง</b> แต่ละวงมีพลังไม่เหมือนกัน ดูได้ใต้ชื่อวงตอนเลือกเพลง</li>
+<li><b>ชนะ</b> แย่งแฟนคลับมาได้ทั้งหมด หรือมีมากกว่าเมื่อจบ 10 รอบ</li></ul><div class="btns"><button class="btn" data-tut>เล่นบทสอน</button><button class="btn p" data-close>เข้าใจแล้ว</button></div></div></div>
+<div class="ov" id="tutA" role="dialog" aria-label="สอนเล่น"><div class="panel"><h2>เล่นครั้งแรกใช่ไหม</h2><p>ลองขึ้นเวทีจริง 3 รอบ มีไกด์บอกทีละขั้น ใช้เวลาราว 2 นาที</p><div class="btns"><button class="btn" id="tutNo">ข้ามไปเล่นเลย</button><button class="btn p" id="tutGo">เริ่มสอน</button></div></div></div>
+<div id="coach"><i class="cb" id="cb0"></i><i class="cb" id="cb1"></i><i class="cb" id="cb2"></i><i class="cb" id="cb3"></i><div id="chole"></div><svg id="cfin" viewBox="0 0 48 60" aria-hidden="true"><path d="M17 4c3.500 0 6 2.500 6 6v14l2-.5c3-.6 5 .8 5.500 3 2.800-.9 5.200.4 5.800 2.800 3-.6 5.700 1.300 5.700 4.700v9c0 9-6 15-15 15-7 0-11-3-14-8L4.500 37c-1.800-3-.8-5.800 1.600-7 2.200-1 4.300-.2 5.900 1.800V10c0-3.500 1.500-6 5-6z" fill="#fff" stroke="#1a0a10" stroke-width="3" stroke-linejoin="round"/></svg><div id="cbub" role="status" aria-live="polite"><div id="ctx"></div><div class="cft"><span id="cno"></span><span id="cnx"></span><button id="cskip">ข้ามการสอน</button></div></div></div>
+<div class="ov" id="cfg" role="dialog" aria-label="ตั้งค่า"><div class="panel"><h2>ตั้งค่า</h2><div><b class="spl">ธีมเวที</b><div id="ths" role="group" aria-label="ธีมเวที"></div><small id="thn">ใช้ตอนเล่นอิสระ ส่วนทัวร์คอนเสิร์ตมีธีมของแต่ละเวทีอยู่แล้ว</small></div><div><b class="spl">ความเร็วเกม</b><div class="seg spd" role="group" aria-label="ความเร็วเกม"><button data-sp="slow">ช้า</button><button data-sp="mid">ปกติ</button><button data-sp="fast">เร็ว</button></div></div><div><button class="btn" data-tut>เล่นบทสอนอีกครั้ง</button></div><div class="btns"><button class="btn p" data-close>เสร็จแล้ว</button></div></div></div>
+<div class="ov" id="pause" role="dialog" aria-label="พักเวที"><div class="panel"><h2>พักเวที</h2><p>ต้นแบบกฎใหม่ ค่าพลังทั้งหมดเป็นค่าตัวอย่าง</p><div><b class="spl">ความเร็วเกม</b><div class="seg spd" role="group" aria-label="ความเร็วเกม"><button data-sp="slow">ช้า</button><button data-sp="mid">ปกติ</button><button data-sp="fast">เร็ว</button></div></div><div class="g2"><button class="btn" data-open="how">วิธีเล่น</button><button class="btn" id="quit">เลือกเพลงใหม่</button></div><div class="btns"><button class="btn p" data-close>เล่นต่อ</button></div></div></div>
 </main></div>
-<script src="data/songs.js"></script><script src="data/gear.js"></script><script src="band.js"></script><script src="stage.js"></script><script src="ui.js"></script>
+<script src="data/songs.js"></script><script src="data/genre.js"></script><script src="data/gear.js"></script><script src="data/logo.js"></script><script src="data/faces.js"></script><script src="data/tour.js"></script><script src="band.js"></script><script src="stage.js"></script><script src="glfx.js"></script><script src="ui.js"></script><script src="music.js"></script>
 </body></html>

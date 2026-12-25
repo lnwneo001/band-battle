@@ -1,0 +1,16 @@
+#mus{position:fixed;display:none;z-index:1;box-sizing:border-box;color:#fff4dc;font-family:Kanit,sans-serif;background:linear-gradient(#2a1410,#0f0808)}
+#mus.on{display:block}#mus.drag iframe{pointer-events:none}
+#mus iframe,#ytv{border:0;display:block;width:100%;height:100%}#mus .mfr{background:#000}
+#mti,#mbd,#mst{display:block;overflow:hidden;text-overflow:ellipsis}
+#mti{font-size:17px;font-weight:700;line-height:1.45}#mbd,#mst{font:500 13px/1.5 Prompt,sans-serif;color:#e8c890}#mbd{white-space:nowrap}#mst{min-height:1.5em}
+#mus .mvl{display:flex;align-items:center;gap:8px;color:#e8c890}#mus .mvl svg{width:20px;height:20px;flex:none}#mvo{flex:1;min-width:0;height:30px;margin:0;accent-color:#e5a534}
+#mcl{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;min-height:40px;padding:7px 12px;border-radius:8px;font-weight:700;font-size:15px;color:#3a1604;background:linear-gradient(#ffe6a0,#e5a534 55%,#b9741a);box-shadow:0 2px 0 #6e430e}
+#mcl:focus-visible,#mvo:focus-visible{outline:3px solid #fff;outline-offset:2px}
+/* จอกว้าง: ข้างเกม */
+#mus:not(.mtop){bottom:20px;width:290px;padding:10px;border:1.5px solid #d9a441;border-radius:14px;box-shadow:0 0 0 1px #4a2d0c,inset 0 1px 0 #ffe6a055,0 10px 30px #000b,0 0 26px color-mix(in srgb,var(--c,#d9a441) 35%,transparent)}
+#mus:not(.mtop) .mfr{width:267px;height:200px}#mus:not(.mtop) .mct{margin-top:8px;display:grid;gap:6px}#mus:not(.mtop) #mti{white-space:nowrap}
+/* มือถือ: แถบบน */
+#mus.mtop{top:0;left:0;right:0;height:212px;border-bottom:2px solid #d9a441}
+#mus.mtop.on{display:flex;align-items:center;justify-content:center;gap:10px;padding:5px 8px 5px 5px}
+#mus.mtop .mfr{flex:none;width:var(--vw,220px);height:200px}#mus.mtop .mct{flex:1;min-width:0;max-width:220px;display:grid;gap:8px}
+#mus.mtop #mti{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:16px}#mus.mtop .mvl svg{display:none}
