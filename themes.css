@@ -924,3 +924,17 @@
 
 /* มือถือ: โลโก้ 7 ช่องกับหัวข้อไม่ล้นจอ */
 #tcl button{width:min(9.4cqw,5.4cqh)}#tcl{gap:min(2.2cqw,1.3cqh)}#game #setH{font-size:calc(19*var(--p));white-space:nowrap}
+
+/* V26 ลากด้วยนิ้ว */
+html,body{overscroll-behavior:none}#battle,#hand,.xhc,.xhc *{touch-action:none}#hand,.xhc,.xhc img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}.xhc>*{pointer-events:none}
+
+/* V27 มือถือ: จอเพลงแนวนอน แถวปุ่มใต้จอ */
+#game#game#game.mst.mw{--sw:min(88px,24vw)}
+#game#game#game.mst.mw .xsg.xme img{position:absolute!important;inset:0 auto 0 0!important;width:calc(var(--sh)*1.05)!important;height:100%!important;object-fit:cover!important;object-position:calc(var(--ox)*1%) var(--fy)!important}
+#game#game#game.mst.mw .xsg.xme.xsg span{position:absolute!important;inset:0 0 0 calc(var(--sh)*1.0)!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important;background:#0d0508!important}
+#game#game#game.mst.mw .xhero.xme .xlg{display:none!important}
+#game#game#game.mst.mw .xhero.xme .xart img{filter:blur(9px) brightness(.5);transform:scale(1.12)}
+#game#game#game.mst.mw .xhero.xme .xgn{height:min(var(--sh),32px)!important;top:calc(var(--gy) + (var(--sh) - min(var(--sh),32px))/2)!important;box-sizing:border-box;padding-top:0!important;padding-bottom:0!important;display:flex!important;align-items:center!important}
+#game#game#game.mst.mw .xmu{height:min(var(--sh),32px)!important;top:calc(var(--my) + (var(--sh) - min(var(--sh),32px))/2)!important;align-items:center!important;box-sizing:border-box;left:auto!important;right:calc(var(--rl) + 2*var(--sw) + 14px)!important;justify-content:center!important}
+#game#game#game.mst.mw .xsg.xme{width:var(--sw)!important;height:var(--sh)!important;left:auto!important;display:block!important;overflow:hidden!important}
+#game#game#game.mst.mw .xsg.xme.g0{right:calc(var(--rl) + var(--sw) + 6px)!important}#game#game#game.mst.mw .xsg.xme.g1{right:var(--rl)!important}

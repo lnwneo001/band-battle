@@ -215,12 +215,14 @@ for(const s of['me','op'])$(s+'Row').onclick=e=>{const p=g[s],me=s==='me',b=e.ta
   const k=b.dataset.k;if(k===undefined)return songDetail(cur,me&&p.gauge>=RULES.gauge&&!busy?[['ปล่อยท่อนฮุก',()=>mineDo(hook(g,'me'))]]:[]);
   if(me&&target!==null&&(k==='0'||k==='1'))return mineDo(play(g,'me',p.hand[target],+k));const id=p.inst[k]||p.crew[k];if(id)gearDetail(GEAR[id],[],p.life[k])};
 let dr=null,moved=false;
-$('hand').onpointerdown=e=>{const b=e.target.closest('.xhc');moved=false;if(b&&!busy)dr={b,x:e.clientX,y:e.clientY,i:+b.dataset.i}};
-addEventListener('pointermove',e=>{if(!dr)return;if(!dr.g){if(Math.hypot(e.clientX-dr.x,e.clientY-dr.y)<10)return;moved=true;dr.g=dr.b.cloneNode(true);dr.g.classList.add('drag');G.append(dr.g);dr.b.style.opacity=.25}
-  const r=G.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;dr.g.style.transform=`translate(${x-dr.g.offsetWidth/2}px,${y-dr.g.offsetHeight*.6}px) scale(1.06)`;const m=center('me','hero');dr.ok=y<m.y+m.h*.55;
+$('hand').onpointerdown=e=>{const b=e.target.closest('.xhc');moved=false;if(b&&!busy&&!dr)dr={b,x:e.clientX,y:e.clientY,i:+b.dataset.i,id:e.pointerId,t:e.pointerType!=='mouse'}};
+/* นิ้วที่กดการ์ดอยู่: กันเบราว์เซอร์เลื่อนหน้า ซูม หรือเปิดเมนูรูปแทนการลาก */
+$('hand').addEventListener('touchmove',e=>{if(e.cancelable)e.preventDefault()},{passive:false});$('hand').addEventListener('contextmenu',e=>e.preventDefault());$('hand').addEventListener('dragstart',e=>e.preventDefault());
+addEventListener('pointermove',e=>{if(!dr||e.pointerId!==dr.id)return;if(!dr.g){if(Math.hypot(e.clientX-dr.x,e.clientY-dr.y)<(dr.t?14:10))return;moved=true;try{$('hand').setPointerCapture(dr.id)}catch{}dr.g=dr.b.cloneNode(true);dr.g.classList.add('drag');G.append(dr.g);dr.b.style.opacity=.25}
+  const r=G.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;dr.g.style.transform=`translate(${x-dr.g.offsetWidth/2}px,${y-dr.g.offsetHeight*.6}px) scale(1.06)`;dr.ok=e.clientY<$('hand').getBoundingClientRect().top+6||dr.y-e.clientY>U*24;
   const c=GEAR[g.me.hand[dr.i]];document.querySelectorAll('.xsl.hot').forEach(q=>q.classList.remove('hot'));if(dr.ok&&c.kind!=='event'){dr.k=undefined;if(TYPE[c.kind].crew){const f=g.me.crew.indexOf(null);dr.k=f>=0?f:(x>W/2?1:0)}el('me',dr.k??c.kind)?.classList.add('hot')}});
-const drop=e=>{if(!dr)return;const d=dr;dr=null;if(!d.g)return;d.at=at(d.g);d.g.remove();d.b.style.opacity='';document.querySelectorAll('.xsl.hot').forEach(q=>q.classList.remove('hot'));if(e.type!=='pointerup'||!d.ok||busy)return;
-  const id=g.me.hand[d.i],y=cannot(g,'me',id);if(y)tag({x:W/2,y:at($('meHud')).y-U*4},y,'#ff3d8b');else{lastFrom=d.at;mineDo(play(g,'me',id,d.k))}};
+const drop=e=>{if(!dr||e.pointerId!==dr.id)return;const d=dr;dr=null;if(!d.g)return;d.at=at(d.g);d.g.remove();d.b.style.opacity='';document.querySelectorAll('.xsl.hot').forEach(q=>q.classList.remove('hot'));if(!d.ok||busy)return;
+  const id=g.me.hand[d.i],y=cannot(g,'me',id);if(y)tag({x:W/2,y:at($('meHud')).y-U*4},y==='พลังงานไม่พอ'?`ใช้ ${GEAR[id].cost} พลังงาน มีแค่ ${g.me.energy}`:y,'#ff3d8b');else{lastFrom=d.at;mineDo(play(g,'me',id,d.k))}};
 addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
 $('hand').onclick=e=>{const b=e.target.closest('.xhc');if(b&&!moved){const i=+b.dataset.i,id=g.me.hand[i],y=cannot(g,'me',id);gearDetail(GEAR[id],[busy?['รอเทิร์นของคุณ']:y?[y]:[GEAR[id].kind==='event'?'ใช้การ์ด':'ขึ้นเวที',()=>want(i)]])}moved=false};
 
