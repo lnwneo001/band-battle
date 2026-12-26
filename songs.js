@@ -1,5 +1,5 @@
 /* ไฟล์ที่อยู่ในโฟลเดอร์ย่อย: ชื่อไฟล์ -> ที่อยู่จริง */
-const FM_={};for(const[d,n]of [["Set-1", "accordion.webp acoustic.webp arena-g.webp arena.webp aura-SR.webp aura-SSR.webp aura-UR.webp baan-c.jpg baan.jpg back.webp bass4.webp bass5.webp blackout.webp btn-play.webp btn-r.webp btn-show.webp cajon.webp chaichan-c.jpg chaichan.jpg crane.webp crest-r.webp double.webp eekpee-c.jpg eekpee.jpg electric.webp encore.webp f-acoustic-R.webp f-acoustic-SR.webp f-acoustic-SSR.webp f-acoustic-UR.webp f-any-R.webp f-any-SR.webp f-any-SSR.webp f-lukthung-R.webp f-lukthung-SR.webp f-lukthung-SSR.webp f-lukthung-UR.webp f-morlam-R.webp f-morlam-SR.webp f-morlam-SSR.webp f-morlam-UR.webp f-pop-R.webp f-pop-SR.webp f-pop-SSR.webp f-pop-UR.webp f-rock-R.webp f-rock-SR.webp f-rock-SSR.webp f-rock-UR.webp faces.js faendee-c.jpg faendee.jpg fangkhwam-c.jpg fangkhwam.jpg fb-boom.webp fb-charge.webp fb-comet.webp fb-heal.webp fb-shield.webp fb-shock.webp frame-N.webp frame-R.webp frame-SR-b.webp frame-SR.webp frame-SSR-b.webp frame-SSR.webp frame-UR-b.webp frame-UR.webp fx-attack-blue.webp fx-attack.webp fx-break.webp fx-heal.webp fx-hook.webp fx-shield.webp fx-victory.webp gear.js genre.js glit.webp heartbreak.js isanparty.js logo.js lovesignal.js neversame.js pk99.js soundlab.js tour.js truetone.js"], ["Set-2", "glow-N.webp glow-R.webp glow-SR.webp glow-SSR.webp glow-UR.webp goodmorning-c.jpg goodmorning.jpg goodnight-c.jpg goodnight.jpg hakthae-c.jpg hakthae.jpg hook-r.webp ic-atk.webp ic-def.webp khaekhon-c.jpg khaekhon.jpg khaen.webp khonbonfa-c.jpg khonbonfa.jpg khongtai-c.jpg khongtai.jpg kit.webp klonghang.webp koettae-c.jpg koettae.jpg kotchan-c.jpg kotchan.jpg kp_aai-c.jpg kp_aai.jpg kp_boba-c.jpg kp_boba.jpg kp_hakdoe-c.jpg kp_hakdoe.jpg kp_hakmue-c.jpg kp_hakmue.jpg kp_hubodi-c.jpg kp_hubodi.jpg kp_itcha-c.jpg kp_itcha.jpg kp_japmi-c.jpg kp_japmi.jpg kp_khan-c.jpg kp_khan.jpg kp_lo-c.jpg kp_lo.jpg kp_logo.jpg kp_maksao-c.jpg kp_maksao.jpg kp_mao-c.jpg kp_mao.jpg kp_midance-c.jpg kp_midance.jpg kp_mithong-c.jpg kp_mithong.jpg kp_miyai-c.jpg laser.webp live.webp lose.webp meet.webp mixer.webp panel-r.webp panel-s.webp phin.webp phinbass.webp phone.webp piano.webp rays.webp rehearse.webp slot-b.webp slot-p.webp snap.webp sock-r.webp sock-s.webp song-r.webp song-s.webp spot.webp synth.webp title-bg.webp title-btn.webp title-btn2.webp title-cards.webp title-logo.webp win.webp"]])for(const f of n.split(" "))FM_[f]=d+"/"+f;const F_=f=>FM_[f]||f;
+const FM_={};for(const[d,n]of [["Set-1", "accordion.webp acoustic.webp arena-g.webp arena.webp aura-SR.webp aura-SSR.webp aura-UR.webp baan-c.jpg baan.jpg back.webp bass4.webp bass5.webp blackout.webp btn-play.webp btn-r.webp btn-show.webp cajon.webp chaichan-c.jpg chaichan.jpg crane.webp crest-r.webp double.webp eekpee-c.jpg eekpee.jpg electric.webp encore.webp f-acoustic-R.webp f-acoustic-SR.webp f-acoustic-SSR.webp f-acoustic-UR.webp f-any-R.webp f-any-SR.webp f-any-SSR.webp f-lukthung-R.webp f-lukthung-SR.webp f-lukthung-SSR.webp f-lukthung-UR.webp f-morlam-R.webp f-morlam-SR.webp f-morlam-SSR.webp f-morlam-UR.webp f-pop-R.webp f-pop-SR.webp f-pop-SSR.webp f-pop-UR.webp f-rock-R.webp f-rock-SR.webp f-rock-SSR.webp f-rock-UR.webp faendee-c.jpg faendee.jpg fangkhwam-c.jpg fangkhwam.jpg fb-boom.webp fb-charge.webp fb-comet.webp fb-heal.webp fb-shield.webp fb-shock.webp frame-N.webp frame-R.webp frame-SR-b.webp frame-SR.webp frame-SSR-b.webp frame-SSR.webp frame-UR-b.webp frame-UR.webp fx-attack-blue.webp fx-attack.webp fx-break.webp fx-heal.webp fx-hook.webp fx-shield.webp fx-victory.webp gear.js glit.webp heartbreak.js isanparty.js lovesignal.js neversame.js pk99.js soundlab.js tour.js truetone.js"], ["Set-2", "glow-N.webp glow-R.webp glow-SR.webp glow-SSR.webp glow-UR.webp goodmorning-c.jpg goodmorning.jpg goodnight-c.jpg goodnight.jpg hakthae-c.jpg hakthae.jpg hook-r.webp ic-atk.webp ic-def.webp khaekhon-c.jpg khaekhon.jpg khaen.webp khonbonfa-c.jpg khonbonfa.jpg khongtai-c.jpg khongtai.jpg kit.webp klonghang.webp koettae-c.jpg koettae.jpg kotchan-c.jpg kotchan.jpg kp_aai-c.jpg kp_aai.jpg kp_boba-c.jpg kp_boba.jpg kp_hakdoe-c.jpg kp_hakdoe.jpg kp_hakmue-c.jpg kp_hakmue.jpg kp_hubodi-c.jpg kp_hubodi.jpg kp_itcha-c.jpg kp_itcha.jpg kp_japmi-c.jpg kp_japmi.jpg kp_khan-c.jpg kp_khan.jpg kp_lo-c.jpg kp_lo.jpg kp_logo.jpg kp_maksao-c.jpg kp_maksao.jpg kp_mao-c.jpg kp_mao.jpg kp_midance-c.jpg kp_midance.jpg kp_mithong-c.jpg kp_mithong.jpg kp_miyai-c.jpg laser.webp live.webp lose.webp meet.webp mixer.webp panel-r.webp panel-s.webp phin.webp phinbass.webp phone.webp piano.webp rays.webp rehearse.webp slot-b.webp slot-p.webp snap.webp sock-r.webp sock-s.webp song-r.webp song-s.webp spot.webp synth.webp title-bg.webp title-btn.webp title-btn2.webp title-logo.webp win.webp"]])for(const f of n.split(" "))FM_[f]=d+"/"+f;const F_=f=>FM_[f]||f;
 /* ข้อมูลการ์ดทั้งหมด แยกจากระบบเกม (engine.js) และหน้าจอ (ui.js)
    เพิ่มศิลปินใหม่: เพิ่ม object ใน ARTISTS แล้วใส่ภาพปกใน art/<id>.jpg
    ชื่อเพลงและภาพปกมาจากช่อง YouTube จริง ส่วนค่าพลัง สกิล ระดับ และอารมณ์เป็นค่าของเกม
@@ -234,6 +234,42 @@ const ARTISTS = [{
     ['pk_thakmai','tocw-XV3f00','ถ่าเขาบ่ฮักทักมา','N',2,600,'miss',26,'รออยู่ชานบ้าน','energy',2],
     ['pk_plaithang','s1AN-WqcYmk','ปลายทาง','N',2,600,'sad',23,'ดาวตกดวงสุดท้าย','steal',150],
     ['pk_wanthiwang','O0uFuzFVWdE','ในวันที่ว่างเปล่า','N',2,450,'lone',46,'เพื่อนสี่ขา','regen',200]
+  ]
+}, {
+  id:'p2kl', artist:'ปันปัน P2KL STUDIO', deck:'P2KL STUDIO', motto:'ร้องแทนคนที่ไม่กล้าพูด',
+  channel:'https://www.youtube.com/channel/UCJbuwowqIxzJOyMSM5gC6dQ', logo:'pp_logo.jpg', cover:'pp_taengthai',
+  passive:{ text:'ป้องกัน +80 ทุกรอบ', guard:80 },
+  rows:[
+    ['pp_taengthai','2uXPCcOGYN0','แต่งไทย','UR',7,1400,'joy',29,'กรีดกรายกลางกรุงเก่า','boost',150],
+    ['pp_khonkao','Z-86XNClhCo','รักฉันเท่าคนเก่าหรือยัง','UR',6,1150,'miss',26,'ถามทั้งน้ำตา','grow',300],
+    ['pp_fai','JXb1xL1DyNs','อย่าเล่นกับไฟ','SSR',6,1350,'rage',43,'ประกายไฟหลังเวที','burn',350],
+    ['pp_yokjok','5TYOQM7dv20','ยกจอกบอกลา','SSR',5,950,'sad',38,'แก้วสุดท้ายของคืน','pain',100],
+    ['pp_tuarai','E7CXSjya5xo','ตัวร้ายในสายตาเธอ','SSR',6,1150,'rage',57,'เงาในกระจก','weaken',300],
+    ['pp_jaisan','wCYYtFE1CFA','ทำให้ใจสั่นดิ','SSR',5,900,'joy',74,'สเต็ปสายฟ้า','steal',200],
+    ['pp_maimisit','wx68FJ25A7o','ไม่มีสิทธิ์อะไร','SSR',5,850,'lone',71,'ยืนมองจากที่ไกล','regen',300],
+    ['pp_huajai','fHqUK_t_AdU','เธอคือหัวใจของฉัน','SR',5,1300,'rage',26,'โซโล่กีตาร์แดง','pierce',300],
+    ['pp_khwamlap','ULlu3BdmUQI','คนในความลับ','SR',4,800,'lone',79,'ความลับหลังม่าน','guard',200],
+    ['pp_songlung','rJR-Bs2OQqM','แพ้ทางทรงลุง','SR',4,850,'joy',41,'หมวกฟางใบเก่า','heal',450],
+    ['pp_plueak','DMspH7dwipQ','เปลือกนอก','SR',5,1200,'sad',34,'ถอดหน้ากาก','weaken',300],
+    ['pp_songjam','afYkPDove-I','เพียงความทรงจำ','SR',4,900,'miss',73,'ฝนเกาะกระจก','grow',250,'ปันปัน P2KL x PK'],
+    ['pp_sit','eSBpZOvZHX4','สิทธิ์ของคนคุย','SR',5,1250,'sad',69,'แร็ปแลกใจ','steal',200,'ปันปัน P2KL Feat. NOAMYEN P2KLSTUDIO'],
+    ['pp_hong343','ZtE-NiyGN4k','ห้อง343','SR',4,950,'rage',23,'เสียงเคาะตีสาม','burn',350,'PK Feat. ปันปัน P2KL'],
+    ['pp_mainarak','vL2dAXk8TOY','ถ้าวันไหนฉันไม่น่ารัก','SR',4,900,'miss',27,'โน้ตสีทอง','draw',1,'ปันปัน P2KL x PK'],
+    ['pp_rayathang','qufCvtEP5eA','ระยะทางกั้นเพียงกาย','SR',4,700,'miss',28,'ผีเสื้อข้ามฟ้า','regen',250],
+    ['pp_athitthan','z6RIZ1d5DX0','อธิษฐาน(ฮักแท้)','R',3,600,'miss',73,'ขอพรดาวตก','heal',450],
+    ['pp_thoihang','KUb6ragjDGk','ถอยห่าง','R',4,850,'lone',31,'สะพายกีตาร์จากไป','guard',150],
+    ['pp_khonlueak','Y_xa8fhS6EE','คนที่เลือก...ก็เจ็บเป็น','R',3,650,'sad',51,'กลีบดอกไม้ร่วง','weaken',250],
+    ['pp_yingklai','MIHGRp7b2u0','ยิ่งใกล้ใจยิ่งเจ็บ','R',3,800,'sad',36,'เดินหันหลังให้','pierce',200],
+    ['pp_thiyuen','SULZ77FALnc','ที่ยืนในใจเธอ','R',3,700,'lone',69,'นาฬิกาทรายหมดเวลา','boost',100],
+    ['pp_haipai','uR3nWTiSjyQ','ถ้าฉันหายไป','R',4,1100,'lone',75,'ไฟถนนริมน้ำ','burn',300],
+    ['pp_phukphan','-Gie9pu9xiQ','ความผูกพันมันน่ากลัว','R',3,600,'miss',38,'รถไฟเที่ยวเย็น','regen',200],
+    ['pp_yahai','ueIwaRzhClE','อย่าหายไปไหน','R',3,750,'miss',69,'แสงสุดท้ายบนดาดฟ้า','draw',1],
+    ['pp_khopkhun','7GqQVLXd82g','ขอบคุณฟ้าที่ให้เจอ','N',2,550,'joy',46,'อัลบั้มสองเรา','heal',400],
+    ['pp_sailom','a_kEE-lIFqE','บอกลากับสายลม','N',2,500,'sad',30,'ใบไม้ปลิดปลิว','heal',400],
+    ['pp_yangmikan','-6zZS3bX5FE','ยังมีกัน','N',2,650,'joy',71,'ทรายเม็ดสุดท้าย','energy',2],
+    ['pp_maimichan','ndlx4UF3Kq4','ไม่มีฉันเลย','N',2,600,'sad',26,'หลับตาไม่มอง','steal',150],
+    ['pp_yanghen','CprhzvGAIJE','ฉันยังเห็นเธอ','N',2,600,'lone',73,'พิงกำแพงรอ','energy',2],
+    ['pp_maikla','HV4kY1kMbPA','ไม่กล้าพอ','N',2,450,'lone',34,'ยืนหลบหลังประตู','regen',200]
   ]
 }];
 
