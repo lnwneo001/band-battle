@@ -9,7 +9,9 @@ const shuffle = (a, rnd=Math.random) => { a=[...a]; for (let i=a.length-1;i>0;i-
 /* พลังประจำศิลปิน (passive): { at, atk } = แฟนคลับไม่เกิน at พลังโชว์เพิ่ม atk, { gauge } = เกจฮุกขึ้นเพิ่มทุกต้นรอบ, { draw:n } = จั่วเพิ่ม 1 ใบทุก n รอบ, { change } = พลังงานที่ใช้เปลี่ยนเพลง, { heal } = ฟื้นฟูหลังโชว์
    D = { CARD, GEAR, HERO, GENRES }, songs = id เพลง 3 เพลง */
 function newGame(D, me, op, rnd=Math.random) {
-  const side = p => { const d=shuffle(p.deck,rnd); return { fans:RULES.fans, energy:0, plays:0, songs:p.songs, song:0, tired:0, changed:false, gauge:0, inst:{ guitar:null, bass:null, drum:null, key:null }, crew:[null,null], life:{}, hand:d.splice(0,RULES.hand), deck:d, fx:{}, grow:0, regen:0, passive:p.passive||{}, hooks:0, top:0 }; };
+  const side = p => { const d=shuffle(p.deck,rnd); return { fans:RULES.fans, energy:0, plays:0, songs:p.songs, song:0, tired:0, changed:false, gauge:0, inst:{ guitar:null, bass:null, drum:null, key:null }, crew:[null,null], life:{}, hand:d.splice(0,RULES.hand), deck:d, fx:{}, grow:0, regen:0, passive:p.passive||{}, lv:p.lv||{}, hooks:0, top:0 }; };
+  /* flip = เครื่องของแขกใน PvP: 'me' ของเขาคือ 'op' ของเจ้าของห้อง ลำดับทุกอย่างจึงต้องยึดฝั่งเจ้าของห้องก่อน ผลสองเครื่องจะตรงกัน */
+  if (me.flip) { const o=side(op); return { D, round:0, flip:true, me:side(me), op:o }; }
   return { D, round:0, me:side(me), op:side(op) };
 }
 /* ข้อได้เปรียบของคู่แข่งในโหมดทัวร์ */
@@ -26,12 +28,12 @@ const isFinale = g => g.round>=RULES.finale;
 const maxPlays = p => RULES.plays+(p.fx.plays||0);
 function power(g,s) {
   const p=g[s], h=g.D.HERO(songOf(g,s)), tired=Math.min(RULES.tiredMax,p.tired*RULES.tired);
-  const flat=h.pow*(1-tired)+val(g,s,'guitar')+p.grow+(p.fx.flat||0);
+  const flat=h.pow*lvMul(g,s)*(1-tired)+val(g,s,'guitar')+p.grow+(p.fx.flat||0);
   const mul=1+val(g,s,'bass')/100+bonus(g,s)+(p.passive.at&&p.fans<=p.passive.at?p.passive.atk:0)+(p.passive.boost||0)+(p.fx.mul||0);
   return Math.max(0,Math.round((flat*mul-crewSum(g,other(s),'light'))*(p.fx.half?HK.weaken:1)*(isFinale(g)?RULES.finaleMul:1)/10)*10);
 }
-const block = (g,s) => g.D.HERO(songOf(g,s)).def+val(g,s,'drum')+(g[s].fx.guard||0)+(special(g,s).guard||0)+(g[s].passive.guard||0);
-const first = g => g.round%2 ? 'me' : 'op';
+const block = (g,s) => Math.round(g.D.HERO(songOf(g,s)).def*lvMul(g,s)/10)*10+val(g,s,'drum')+(g[s].fx.guard||0)+(special(g,s).guard||0)+(g[s].passive.guard||0);
+const first = g => !(g.round%2)===!!g.flip ? 'me' : 'op', sides = g => g.flip ? ['op','me'] : ['me','op'], lvMul = (g,s) => g[s].lv[g[s].songs[g[s].song]]||1;   // lv = { idเพลง: ตัวคูณจากเลเวลการ์ด }
 const cannot = (g,s,id) => g[s].plays>=maxPlays(g[s]) ? `ลงครบ ${maxPlays(g[s])} ใบแล้ว` : g.D.GEAR[id].cost>g[s].energy ? 'พลังงานไม่พอ' : '';
 const changeCost = (g,s) => g[s].passive.change ?? RULES.change;
 const cannotSong = (g,s) => g[s].changed ? 'เปลี่ยนเพลงได้รอบละครั้ง' : g[s].energy<changeCost(g,s) ? `ต้องใช้ ${changeCost(g,s)} พลังงาน` : '';
@@ -90,16 +92,16 @@ function* show(g) {
   yield { t:'boom', me:b, op:a }; yield* clash(g,a,b);
   if (g.me.fans<=0||g.op.fans<=0) return;
   const sp={ me:special(g,'me'), op:special(g,'op') };
-  for (const s of ['me','op']) if (sp[s].gauge) { g[s].gauge=Math.min(RULES.gauge,g[s].gauge+sp[s].gauge); yield { t:'set' }; }
-  for (const s of ['me','op']) { const n=val(g,s,'key')+(sp[s].heal||0)+g[s].regen+(g[s].passive.heal||0); if (n) { yield { t:'pulse', s, k:'key' }; yield* fans(g,s,n); } if (g.me.fans<=0||g.op.fans<=0) return; }
-  for (const s of ['me','op']) { const n=crewSum(g,s,'cam')+(sp[s].steal||0); if (n) { yield { t:'pulse', s, k:'cam' }; yield* fans(g,other(s),-n); } if (g.me.fans<=0||g.op.fans<=0) return; }
+  for (const s of sides(g)) if (sp[s].gauge) { g[s].gauge=Math.min(RULES.gauge,g[s].gauge+sp[s].gauge); yield { t:'set' }; }
+  for (const s of sides(g)) { const n=val(g,s,'key')+(sp[s].heal||0)+g[s].regen+(g[s].passive.heal||0); if (n) { yield { t:'pulse', s, k:'key' }; yield* fans(g,s,n); } if (g.me.fans<=0||g.op.fans<=0) return; }
+  for (const s of sides(g)) { const n=crewSum(g,s,'cam')+(sp[s].steal||0); if (n) { yield { t:'pulse', s, k:'cam' }; yield* fans(g,other(s),-n); } if (g.me.fans<=0||g.op.fans<=0) return; }
   g.me.tired++; g.op.tired++;
-  const out=[]; for (const s of ['me','op']) { const p=g[s]; for (const k of Object.keys(p.life)) if (--p.life[k]<=0) { delete p.life[k]; if (INST.includes(k)) p.inst[k]=null; else p.crew[k]=null; out.push({ s, k }); } }
+  const out=[]; for (const s of sides(g)) { const p=g[s]; for (const k of Object.keys(p.life)) if (--p.life[k]<=0) { delete p.life[k]; if (INST.includes(k)) p.inst[k]=null; else p.crew[k]=null; out.push({ s, k }); } }
   yield { t:'expire', out };
 }
 /* ---------- BOT ---------- */
 const run = it => { for (const _ of it); };
-const copy = g => { const f=p=>({ ...p, inst:{...p.inst}, crew:[...p.crew], hand:[...p.hand], deck:[...p.deck], fx:{...p.fx}, life:{...p.life} }); return { D:g.D, round:g.round, me:f(g.me), op:f(g.op) }; };
+const copy = g => { const f=p=>({ ...p, inst:{...p.inst}, crew:[...p.crew], hand:[...p.hand], deck:[...p.deck], fx:{...p.fx}, life:{...p.life} }); return { D:g.D, round:g.round, flip:g.flip, me:f(g.me), op:f(g.op) }; };
 function value(g,s) {
   const o=other(s), h=copy(g); run(show(h)); if (h[o].fans<=0&&h[s].fans>0) return 1e6; if (h[s].fans<=0) return -1e6;
   const left=RULES.rounds-g.round, w=Math.min(left,3)*.75, clean=copy(g); clean.me.fx={}; clean.op.fx={};
@@ -107,13 +109,21 @@ function value(g,s) {
   const stock=x=>Object.keys(g[x].life).reduce((n,k)=>n+Math.min(g[x].life[k],left+1)*g.D.GEAR[INST.includes(k)?g[x].inst[k]:g[x].crew[k]].cost*14,0);   // ของที่ใกล้หมดเวลามีค่าน้อยลง
   return stock(s)-stock(o)+(h[s].fans-h[o].fans)/2+w*(lasting(s)-lasting(o))+(left?h[s].hand.length*90+h[s].gauge*5:0);
 }
-function botPick(g,s,level='normal',rnd=Math.random) {   // คืนฟังก์ชันสร้าง generator หรือ null
+/* ความเก่งของบอทตอนเล่นอิสระ  miss = ประเมินพลาดได้เท่าไร, skip = โอกาสเลิกลงการ์ดกลางคัน, deep = คิดล่วงหน้าทั้งชุดการ์ดในรอบนั้น */
+const BOT = { easy:{ miss:2600, skip:.15 }, normal:{ miss:1400 }, hard:{ miss:0 }, pro:{ miss:0, deep:5 } };
+function options(g,s) {
   const p=g[s], opts=[]; for (const id of new Set(p.hand)) if (!cannot(g,s,id)) { if (KIND_CREW(g.D.GEAR[id].kind)&&!p.crew.includes(null)) opts.push(x=>play(x,s,id,0),x=>play(x,s,id,1)); else opts.push(x=>play(x,s,id)); }
   if (p.gauge>=RULES.gauge) opts.push(x=>hook(x,s)); if (!cannotSong(g,s)) p.songs.forEach((_,n)=>n!==p.song&&opts.push(x=>change(x,s,n)));
-  if (!opts.length) return null;
+  return opts;
+}
+/* บอทโหด: ลองลงการ์ดต่อกันหลายใบ เก็บทางที่ดีที่สุดไว้ 6 ทาง แล้วเลือกใบแรกของทางที่จบดีที่สุด */
+function deepPick(g,s,n) { let line=[{ g, f:null }], best=null, top=value(g,s)+20; for (let i=0;i<n;i++) { const next=[]; for (const x of line) for (const f of options(x.g,s)) { const h=copy(x.g); run(f(h)); const v=value(h,s); next.push({ g:h, f:x.f||f, v }); if (v>top) { top=v; best=x.f||f; } } if (!next.length) break; line=next.sort((a,b)=>b.v-a.v).slice(0,6); } return best; }
+function botPick(g,s,level='normal',rnd=Math.random) {   // คืนฟังก์ชันสร้าง generator หรือ null
+  const p=g[s], opts=options(g,s);
+  if (!opts.length) return null; if (level.deep) return deepPick(g,s,level.deep);
   if (level==='easy') return p.plays>=2||rnd()<.25?null:opts[Math.floor(rnd()*opts.length)];
   const miss=typeof level==='object'?level.miss:level==='hard'?0:1400; if (level.skip&&p.plays&&rnd()<level.skip) return null;   // level เป็นคำ หรือ { miss, skip } ของเวทีทัวร์
   let best=null, top=value(g,s)+20; for (const f of opts) { const h=copy(g); run(f(h)); const v=value(h,s)+(rnd()-.5)*miss; if (v>top) { top=v; best=f; } }
   return best;
 }
-if (typeof module !== 'undefined') module.exports = { RULES, INST, newGame, startRound, play, change, hook, show, botPick, ended, winner, first, other, run, power, block, shuffle, combo, bonus, fits, special, val, isFinale, maxPlays, stageUp };
+if (typeof module !== 'undefined') module.exports = { BOT, sides, lvMul, RULES, INST, newGame, startRound, play, change, hook, show, botPick, ended, winner, first, other, run, power, block, shuffle, combo, bonus, fits, special, val, isFinale, maxPlays, stageUp };
