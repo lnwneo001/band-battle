@@ -248,7 +248,7 @@ $('bots').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;botLv=b.
 function gainBox(r,a){const up=a.now.lv>a.was.lv;r.querySelector('.mvp').insertAdjacentHTML('afterend',`<div class="gain"><div class="gp ${up?'up':''}"><b>Lv ${a.now.lv}</b><span><small>${up?'เลเวลอัป! ':''}${LVL.rank(a.now.lv)}<em>+${a.gain} EXP</em></small>${lvBar(a.now.at)}</span></div><div class="gc3">${a.cards.map(c=>{const u=c.now.lv>c.was.lv;return`<div class="${u?'up':''}"><img src="${artOf(c.id)}" alt="" style="object-position:${posOf(CARD[c.id])}"><span><small>${esc(CARD[c.id].title)}</small><b>Lv ${c.now.lv}${u?' อัป!':''}</b>${lvBar(c.now.at)}</span></div>`}).join('')}</div></div>`)}
 
 /* ---------- แข่งกับเพื่อน ---------- */
-const VER=28,TURN=60;let invite='',pq=[],pw=null,ck=0,myAgain=false,opAgain=false,pvN=0;
+const VER=29,TURN=60;let invite='',pq=[],pw=null,ck=0,myAgain=false,opAgain=false,pvN=0;
 try{invite=NET.clean(new URLSearchParams(location.search).get('room'));if(invite.length!==5)invite=''}catch{}
 let myName='ผู้เล่น';try{myName=(localStorage.getItem('amcb-name')||myName).slice(0,12)}catch{}
 const seeded=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -275,7 +275,7 @@ function pvGone(){const live=PV&&G.dataset.screen==='battle';$('pvw').classList.
 function pvBegin(seed,id){PV={seed,id};pvN=id;pq=[];mySum={};opSum={};myAgain=opAgain=false;ST=null;TUT=false;document.querySelectorAll('.ov.on').forEach(e=>e.classList.remove('on'));match(PV)}
 const pvStart=()=>{const seed=crypto.getRandomValues(new Int32Array(1))[0],id=pvN+1;NET.send({t:'start',seed,id});pvBegin(seed,id)};
 const link=()=>location.origin+location.pathname+'?room='+NET.code;
-const netOn={room:()=>roomView('host'),up:()=>{invite='';try{history.replaceState(null,'',location.pathname)}catch{}pvN=0;NET.send(hello('hello'))},fail:t=>roomView('idle',t),bye:pvGone,dead:pvGone,
+const netOn={room:()=>roomView('host'),up:()=>{invite='';try{history.replaceState(null,'',location.pathname)}catch{}pvN=0;NET.send(hello('hello'))},fail:t=>roomView('idle',t),find:n=>{const e=$('pvpP').querySelector('.rw');if(e&&n>7)e.lastChild.textContent='ยังไม่เจอเพื่อน ให้เพื่อนเปิดหน้าห้องค้างไว้'},bye:pvGone,dead:pvGone,
   lost:()=>{if(PV&&G.dataset.screen==='battle'){$('pvwT').textContent='เน็ตขาดช่วง กำลังต่อใหม่';open('pvw')}},back:()=>$('pvw').classList.remove('on'),wait:s=>$('pvwT').textContent=`เน็ตขาดช่วง กำลังต่อใหม่ รออีก ${s} วินาที`,
   msg:m=>{if(!m||typeof m!=='object')return;
     if(m.t==='hello'||m.t==='again'){if(m.v!==VER)return pvOver('เกมสองเครื่องคนละรุ่น ให้ทั้งสองคนปิดหน้าเกมแล้วเปิดใหม่');const o=readOpp(m);if(!o)return pvOver('ข้อมูลเพื่อนไม่ถูกต้อง ลองสร้างห้องใหม่');OPP=o;if(m.t==='again'){opAgain=true;const b=$('re');if(b&&G.dataset.screen==='result'&&!myAgain)b.firstElementChild.textContent='เพื่อนรอแข่งอีกครั้ง'}if(NET.host&&(m.t==='hello'||myAgain))pvStart();return}
@@ -287,7 +287,7 @@ function room(){if(NET.up){if(!myAgain)again();return PV&&G.dataset.screen==='ba
 /* แผงห้อง: idle = สร้างหรือเข้าห้อง, host = รอเพื่อน, join = กำลังต่อ, again = รอเพื่อนกดพร้อม */
 function roomView(v,msg){if(msg!==undefined||v!=='idle')OPP=v==='again'?OPP:null;const e=msg?`<p class="rerr" role="alert">${esc(msg)}</p>`:'',P=$('pvpP');
   P.innerHTML=v==='idle'?`<h2>แข่งกับเพื่อน</h2>${e}<label class="rl">ชื่อของคุณ<input id="rname" maxlength="12" autocomplete="off" value="${esc(myName)}"></label><button class="btn p" id="rnew">สร้างห้อง</button><div class="ror">หรือ</div><label class="rl">รหัสจากเพื่อน<input id="rcode" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="5 ตัว"></label><button class="btn" id="rjoin">เข้าห้อง</button><button class="rx" data-close>ปิด</button>`
-    :v==='host'?`<h2>รหัสห้อง</h2><div class="rcd">${NET.code}</div><p>ส่งลิงก์หรือรหัสให้เพื่อน แล้วเปิดหน้านี้ค้างไว้<br>เพื่อนเข้ามาแล้วเกมเริ่มเอง</p><button class="btn p" id="rshare">ส่งลิงก์ให้เพื่อน</button><button class="btn" id="rcopy">คัดลอกลิงก์</button><div class="rw"><i></i>รอเพื่อนเข้าห้อง</div><button class="rx" id="rcan">ยกเลิกห้อง</button>`
+    :v==='host'?`<h2>รหัสห้อง</h2><div class="rcd">${NET.code}</div><p>ส่งลิงก์หรือรหัสให้เพื่อน แล้วกลับมาเปิดหน้านี้ค้างไว้<br>เพื่อนเข้ามาแล้วเกมเริ่มเอง</p><button class="btn p" id="rshare">ส่งลิงก์ให้เพื่อน</button><button class="btn" id="rcopy">คัดลอกลิงก์</button><div class="rw"><i></i>รอเพื่อนเข้าห้อง</div><button class="rx" id="rcan">ยกเลิกห้อง</button>`
     :`<h2>${v==='again'?'พร้อมแล้ว':'กำลังเข้าห้อง'}</h2><div class="rw"><i></i>${v==='again'?`รอ ${esc(OPP?.name||'เพื่อน')} กดพร้อม`:'กำลังต่อกับเพื่อน'}</div><button class="rx" id="rcan">${v==='again'?'ออกจากห้อง':'ยกเลิก'}</button>`;
   const q=(i,f)=>{if($(i))$(i).onclick=f},nm=()=>{myName=$('rname').value.trim().slice(0,12)||'ผู้เล่น';try{localStorage.setItem('amcb-name',myName)}catch{}};
   q('rnew',()=>{nm();roomView('join');P.querySelector('h2').textContent='กำลังสร้างห้อง';P.querySelector('.rw').lastChild.textContent='รอสักครู่';NET.create(netOn)});

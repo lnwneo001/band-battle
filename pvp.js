@@ -1,36 +1,46 @@
-/* ห้องแข่งกับเพื่อน: สองเครื่องต่อกันโดยตรงผ่าน WebRTC (PeerJS) ไม่มีเซิร์ฟเวอร์ของเกม
-   ส่งเฉพาะ "ใครลงอะไร" แล้วทั้งสองเครื่องคิดกติกาเหมือนกันเอง ข้อความมีเลขลำดับ หลุดแล้วต่อใหม่ได้โดยไม่ตกหล่น */
+/* ห้องแข่งกับเพื่อน: สองเครื่องคุยกันผ่านตัวกลางส่งข้อความสาธารณะ (MQTT ผ่าน WebSocket) อยู่คนละเครือข่ายก็ต่อได้
+   ต่อหลายตัวกลางพร้อมกัน ตัวใดล่มยังเล่นต่อได้  ส่งเฉพาะ "ใครลงอะไร" แล้วทั้งสองเครื่องคิดกติกาเหมือนกันเอง
+   ข้อความมีเลขลำดับ ซ้ำก็ทิ้ง ขาดก็ขอใหม่ หลุดแล้วต่อกลับได้โดยไม่ตกหล่น */
 const NET=(()=>{'use strict';
-const PRE='amband-v1-',ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',DEAD=45000,LOST=9000;
-let P=null,C=null,host=false,code='',sid='',out=[],got=0,up=false,open_=false,lostAt=0,last=0,tm=0,jt=0,on={},run=0,tries=0;
-const rand=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>ABC[b%ABC.length]).join('');
-const lib=()=>window.Peer?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='peerjs.min.js';s.onload=ok;s.onerror=()=>no(new Error('lib'));document.head.append(s)});
-const opt=()=>window.PEER_OPT||{};
-const raw=o=>{try{C?.open&&C.send(o)}catch{}};
-function shut(){run++;clearInterval(tm);clearTimeout(jt);try{C?.close()}catch{}try{P?.destroy()}catch{}P=C=null;up=open_=false;out=[];got=0;lostAt=0;code='';sid=''}
-const fail=t=>{const f=on.fail;shut();f?.(t)};
-function wire(c){const my=run,old=C;C=c;if(old&&old!==c)try{old.close()}catch{}
-  const ready=()=>{if(my!==run||C!==c)return;clearTimeout(jt);open_=true;last=Date.now();c.send({s:'sync',have:got});if(!up){up=true;on.up?.()}else if(lostAt){on.back?.()}lostAt=0};
-  c.on('open',ready);if(c.open)ready();
-  c.on('data',o=>{if(my!==run||C!==c||!o||typeof o!=='object')return;last=Date.now();if(lostAt){lostAt=0;on.back?.()}
-    if(o.s==='sync'){const h=o.have|0;for(const m of out)if(m.n>h)raw(m);return}
-    if(o.s==='full')return fail('ห้องนี้มีคนเล่นครบแล้ว');if(o.s==='bye'){const f=on.bye;shut();f?.();return}
-    if(o.n){if(o.n===got+1){got++;on.msg?.(o.m)}else if(o.n>got+1)raw({s:'sync',have:got})}});
-  c.on('close',()=>{if(my===run&&C===c)lose()});c.on('error',()=>{if(my===run&&C===c)lose()})}
-const lose=()=>{if(up&&!lostAt){lostAt=Date.now();open_=false;on.lost?.()}};
-/* ทุก 1.5 วินาที: ส่งชีพจร ถ้าเงียบนานถือว่าหลุด ฝั่งแขกต่อเข้าใหม่ ฝั่งเจ้าของห้องรอ */
-function beat(){const my=run;let k=0;last=Date.now();clearInterval(tm);tm=setInterval(()=>{if(my!==run)return;const now=Date.now();if(P?.disconnected&&!P.destroyed)try{P.reconnect()}catch{}
-  if(!up)return;raw({s:'hb'});if(!lostAt&&now-last>LOST)lose();if(lostAt){on.wait?.(Math.max(0,Math.ceil((DEAD-(now-lostAt))/1000)));if(now-lostAt>DEAD){const f=on.dead;shut();return f?.()}
-    if(!host&&k++%3===0)dial()}},1500)}
-const dial=()=>{if(!P||P.destroyed||P.disconnected)return;const c=P.connect(PRE+code,{reliable:true,serialization:'json',metadata:{sid}});if(!c)return;if(!up)return wire(c);const my=run;c.on('open',()=>{if(my===run&&lostAt)wire(c);else try{c.close()}catch{}})};
-const errs=(e,my)=>{if(my!==run)return;const t=e.type;if(t==='unavailable-id'&&host&&!up&&tries++<4)return create(on);if(up)return;
-  fail(t==='peer-unavailable'?'ไม่พบห้องนี้ ตรวจรหัสอีกครั้ง หรือให้เพื่อนสร้างห้องใหม่':t==='browser-incompatible'?'เบราว์เซอร์นี้แข่งออนไลน์ไม่ได้ ลองเปิดใน Chrome หรือ Safari':'ต่อเน็ตไม่สำเร็จ ลองใหม่อีกครั้ง')};
-async function boot(o,h){shut();on=o;host=h;const my=run;try{await lib()}catch{if(my===run)fail('โหลดระบบห้องไม่สำเร็จ ลองใหม่อีกครั้ง');return false}return my===run}
-async function create(o){if(!await boot(o,true))return;const my=run;let opened=false;code=rand(5);P=new Peer(PRE+code,opt());P.on('open',()=>{if(my===run&&!up&&!opened){opened=true;clearTimeout(jt);tries=0;on.room?.(code)}});P.on('error',e=>errs(e,my));beat();jt=setTimeout(()=>{if(my===run&&!up&&!opened)fail('สร้างห้องไม่สำเร็จ ลองใหม่อีกครั้ง')},15000);
-  P.on('connection',c=>{if(my!==run)return c.close();const s=String(c.metadata?.sid||'');if(!s||(up&&s!==sid)){const no=()=>{c.send({s:'full'});setTimeout(()=>c.close(),600)};c.on('open',no);return}sid=s;wire(c)})}
-async function join(k,o){if(!await boot(o,false))return;const my=run;code=k;sid=rand(12);P=new Peer(opt());P.on('error',e=>errs(e,my));P.on('open',()=>{if(my===run&&!up&&!C)dial()});beat();
-  jt=setTimeout(()=>{if(my===run&&!up)fail('ต่อกันไม่ติด ลองสลับไวไฟกับเน็ตมือถือ แล้วเข้าห้องใหม่')},25000)}
-const send=m=>{if(!up)return;const o={n:out.length+1,m};out.push(o);raw(o)};
-const leave=()=>{if(up){raw({s:'bye'});const p=P,c=C;run++;clearInterval(tm);P=C=null;up=false;setTimeout(()=>{try{c?.close();p?.destroy()}catch{}},400)}shut()};
-addEventListener('pagehide',()=>{if(up)raw({s:'hb'})});
-return{create,join,send,leave,clean:s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5),get up(){return up},get host(){return host},get code(){return code},_drop(){try{C?.close()}catch{}}}})();
+const RELAY=window.RELAYS||['wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const PRE='amband/v2/',ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',DEAD=60000,LOST=10000,FIND=120000;
+let L=[],host=false,code='',sid='',out=[],got=0,up=false,lostAt=0,last=0,tm=0,t0=0,on={},run=0,opened=false,hold=0;
+const rand=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>ABC[b%ABC.length]).join(''),TE=new TextEncoder,TD=new TextDecoder;
+/* ---- MQTT 3.1.1 เฉพาะที่ใช้: ต่อ ติดตามหัวข้อ ส่ง รับ ชีพจร (QoS 0) ---- */
+const str=s=>{const b=TE.encode(s);return[b.length>>8,b.length&255,...b]};
+const pkt=(h,b)=>{const l=[];let n=b.length;do{let d=n%128;n=n>>7;l.push(n?d|128:d)}while(n);return new Uint8Array([h,...l,...b])};
+function relay(url,sub,get){let w=null,ok=false,dead=false,buf=new Uint8Array(0),pg=0,rt=0,wait=800;
+  const drop=()=>{ok=false;clearInterval(pg);const x=w;w=null;if(x){x.onopen=x.onmessage=x.onclose=x.onerror=null;try{x.close()}catch{}}},retry=()=>{drop();if(!dead){clearTimeout(rt);rt=setTimeout(open,wait);wait=Math.min(6000,wait*1.7)}};
+  function open(){if(dead)return;if(Date.now()<hold)return retry();let x;try{x=new WebSocket(url,'mqtt')}catch{return retry()}w=x;x.binaryType='arraybuffer';const late=setTimeout(()=>{if(w===x&&!ok)retry()},12000);
+    x.onopen=()=>x.send(pkt(16,[...str('MQTT'),4,2,0,45,...str('amb'+rand(14))]));x.onclose=x.onerror=()=>{clearTimeout(late);if(w===x)retry()};
+    x.onmessage=e=>{const a=new Uint8Array(e.data),j=new Uint8Array(buf.length+a.length);j.set(buf);j.set(a,buf.length);buf=j;
+      for(;;){let n=0,m=1,i=1,d;do{if(i>=buf.length)return;d=buf[i++];n+=(d&127)*m;m*=128}while(d&128);if(n>65536){buf=new Uint8Array(0);return retry()}if(buf.length<i+n)return;const h=buf[0]>>4,b=buf.slice(i,i+n);buf=buf.slice(i+n);
+        if(h===2){if(b[1])return retry();x.send(pkt(130,[0,1,...str(sub),0]))}
+        else if(h===9){clearTimeout(late);ok=true;wait=800;clearInterval(pg);pg=setInterval(()=>{try{x.send(new Uint8Array([192,0]))}catch{}},20000);get(null)}
+        else if(h===3){const q=(b[0]<<8|b[1])+2;let o;try{o=JSON.parse(TD.decode(b.slice(q)))}catch{continue}get(o)}}};}
+  buf=new Uint8Array(0);open();
+  return{send:(t,s)=>{if(ok&&w?.readyState===1)try{w.send(pkt(48,[...str(t),...TE.encode(s)]))}catch{}},get ok(){return ok},kick(){if(!ok&&!dead){wait=800;clearTimeout(rt);drop();open()}},cut:drop,again:retry,end(){dead=true;clearTimeout(rt);drop()}}}
+/* ---- ห้อง ---- */
+const raw=o=>{const s=JSON.stringify({...o,k:sid});for(const l of L)l.send(PRE+code+(host?'/g':'/h'),s)};
+function shut(){run++;clearInterval(tm);const old=L;L=[];setTimeout(()=>old.forEach(l=>l.end()),0);up=opened=false;out=[];got=0;lostAt=0;code='';sid=''}
+const fail=t=>{const f=on.fail;shut();f?.(t)},online=()=>L.some(l=>l.ok);
+const lose=()=>{if(up&&!lostAt){lostAt=Date.now();on.lost?.()}},ready=()=>{up=true;last=Date.now();on.up?.()};
+function recv(o){if(!o||typeof o!=='object')return;
+  if(host&&o.s==='join'){const k=String(o.k||'').slice(0,20);if(!k)return;if(up&&k!==sid){const s=JSON.stringify({s:'full',k});for(const l of L)l.send(PRE+code+'/g',s);return}
+    if(!up){sid=k;out=[];got=0;raw({s:'ok'});return ready()}last=Date.now();return raw({s:'ok'})}
+  if(!sid||o.k!==sid)return;
+  if(!host&&o.s==='full')return up?0:fail('ห้องนี้มีคนเล่นครบแล้ว');
+  if(!host&&o.s==='ok'&&!up)ready();if(!up)return;last=Date.now();if(lostAt){lostAt=0;on.back?.()}
+  if(o.s==='bye'){const f=on.bye;shut();return f?.()}
+  if(o.s==='hb'||o.s==='sync'){const h=o.have|0;let c=0;for(const m of out)if(m.n>h&&(o.s==='sync'||Date.now()-m.at>2500)&&c++<30)raw({n:m.n,m:m.m});return}
+  if(o.n===got+1){got++;on.msg?.(o.m)}else if(o.n>got+1)raw({s:'sync',have:got})}
+/* ทุก 2.5 วินาที: แขกเคาะห้องจนเจอ พอเจอแล้วส่งชีพจรพร้อมบอกว่ารับถึงข้อความไหน เงียบนานถือว่าหลุด */
+function beat(){const my=run,now=Date.now();if(!up){if(!host&&online())raw({s:'join'});if(!online()&&now-t0>20000)return fail('ต่อเน็ตไม่สำเร็จ ลองใหม่ หรือเปิดเกมใน Chrome');if(!host){if(now-t0>FIND)return fail('ไม่พบห้องนี้ ตรวจรหัส แล้วให้เพื่อนเปิดหน้าห้องค้างไว้');on.find?.(Math.round((now-t0)/1000))}return}
+  raw({s:'hb',have:got});if(!lostAt&&now-last>LOST)lose();if(lostAt&&my===run){on.wait?.(Math.max(0,Math.ceil((DEAD-(now-lostAt))/1000)));if(now-lostAt>DEAD){const f=on.dead;shut();f?.()}}}
+function boot(o,h,c,k){shut();on=o;host=h;code=c;sid=k;t0=last=Date.now();const my=run;tm=setInterval(()=>{if(my===run)beat()},2500);
+  L=RELAY.map(u=>relay(u,PRE+c+(h?'/h':'/g'),m=>{if(my!==run)return;if(m)return recv(m);if(h&&!opened){opened=true;on.room?.(c)}else if(!h&&!up)raw({s:'join'})}))}
+const create=o=>boot(o,true,rand(5),''),join=(c,o)=>boot(o,false,c,rand(12));
+const send=m=>{if(!up)return;const o={n:out.length+1,m,at:Date.now()};out.push(o);raw({n:o.n,m})};
+const leave=()=>{if(up){raw({s:'bye'});raw({s:'bye'})}const old=L;L=[];setTimeout(()=>old.forEach(l=>l.end()),500);shut()};
+const wake=()=>{if(!document.hidden)for(const l of L)l.kick()};document.addEventListener('visibilitychange',wake);addEventListener('online',wake);addEventListener('pageshow',wake);
+return{create,join,send,leave,clean:s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5),get up(){return up},get host(){return host},get code(){return code},_drop(ms=15000){hold=Date.now()+ms;for(const l of L)l.again()},_cut(i){L[i].end()}}})();
