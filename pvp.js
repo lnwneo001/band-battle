@@ -4,7 +4,7 @@
 const NET=(()=>{'use strict';
 const RELAY=window.RELAYS||['wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 const PRE='amband/v2/',ABC='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',DEAD=60000,LOST=10000,FIND=120000;
-let L=[],host=false,code='',sid='',out=[],got=0,up=false,lostAt=0,last=0,tm=0,t0=0,on={},run=0,opened=false,hold=0;
+let L=[],host=false,code='',sid='',out=[],got=0,up=false,lostAt=0,last=0,tm=0,t0=0,on={},run=0,opened=false,hold=0,find=FIND;
 const rand=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>ABC[b%ABC.length]).join(''),TE=new TextEncoder,TD=new TextDecoder;
 /* ---- MQTT 3.1.1 เฉพาะที่ใช้: ต่อ ติดตามหัวข้อ ส่ง รับ ชีพจร (QoS 0) ---- */
 const str=s=>{const b=TE.encode(s);return[b.length>>8,b.length&255,...b]};
@@ -31,16 +31,19 @@ function recv(o){if(!o||typeof o!=='object')return;
   if(!sid||o.k!==sid)return;
   if(!host&&o.s==='full')return up?0:fail('ห้องนี้มีคนเล่นครบแล้ว');
   if(!host&&o.s==='ok'&&!up)ready();if(!up)return;last=Date.now();if(lostAt){lostAt=0;on.back?.()}
-  if(o.s==='bye'){const f=on.bye;shut();return f?.()}
+  if(o.s==='bye'){const f=on.bye;shut();return f?.(!!o.fin)}
   if(o.s==='hb'||o.s==='sync'){const h=o.have|0;let c=0;for(const m of out)if(m.n>h&&(o.s==='sync'||Date.now()-m.at>2500)&&c++<30)raw({n:m.n,m:m.m});return}
   if(o.n===got+1){got++;on.msg?.(o.m)}else if(o.n>got+1)raw({s:'sync',have:got})}
 /* ทุก 2.5 วินาที: แขกเคาะห้องจนเจอ พอเจอแล้วส่งชีพจรพร้อมบอกว่ารับถึงข้อความไหน เงียบนานถือว่าหลุด */
-function beat(){const my=run,now=Date.now();if(!up){if(!host&&online())raw({s:'join'});if(!online()&&now-t0>20000)return fail('ต่อเน็ตไม่สำเร็จ ลองใหม่ หรือเปิดเกมใน Chrome');if(!host){if(now-t0>FIND)return fail('ไม่พบห้องนี้ ตรวจรหัส แล้วให้เพื่อนเปิดหน้าห้องค้างไว้');on.find?.(Math.round((now-t0)/1000))}return}
+function beat(){const my=run,now=Date.now();if(!up){if(!host&&online())raw({s:'join'});if(!online()&&now-t0>20000)return fail('ต่อเน็ตไม่สำเร็จ ลองใหม่ หรือเปิดเกมใน Chrome');if(now-t0>find&&find<FIND)return fail('คู่แข่งหลุดก่อนเริ่ม');if(!host){if(now-t0>FIND)return fail('ไม่พบห้องนี้ ตรวจรหัส แล้วให้เพื่อนเปิดหน้าห้องค้างไว้');on.find?.(Math.round((now-t0)/1000))}return}
   raw({s:'hb',have:got});if(!lostAt&&now-last>LOST)lose();if(lostAt&&my===run){on.wait?.(Math.max(0,Math.ceil((DEAD-(now-lostAt))/1000)));if(now-lostAt>DEAD){const f=on.dead;shut();f?.()}}}
-function boot(o,h,c,k){shut();on=o;host=h;code=c;sid=k;t0=last=Date.now();const my=run;tm=setInterval(()=>{if(my===run)beat()},2500);
-  L=RELAY.map(u=>relay(u,PRE+c+(h?'/h':'/g'),m=>{if(my!==run)return;if(m)return recv(m);if(h&&!opened){opened=true;on.room?.(c)}else if(!h&&!up)raw({s:'join'})}))}
-const create=o=>boot(o,true,rand(5),''),join=(c,o)=>boot(o,false,c,rand(12));
+/* mk = ท่อส่งแบบอื่น (แมตช์จากระบบจับคู่ใช้ฐานข้อมูลของเกมแทนตัวกลางสาธารณะ) */
+function boot(o,h,c,k,mk){shut();find=mk?25000:FIND;on=o;host=h;code=c;sid=k;t0=last=Date.now();const my=run;tm=setInterval(()=>{if(my===run)beat()},2500);
+  const get=m=>{if(my!==run)return;if(m)return recv(m);if(h&&!opened){opened=true;on.room?.(c)}else if(!h&&!up)raw({s:'join'})};
+  if(mk){L=[];const l=mk(get);if(my===run){L=[l];if(l.ok)get(null)}else l.end()}else L=RELAY.map(u=>relay(u,PRE+c+(h?'/h':'/g'),get))}
+const create=o=>boot(o,true,rand(5),''),join=(c,o)=>boot(o,false,c,rand(12)),matched=(h,mid,mk,o)=>boot(o,h,mid,h?'':rand(12),mk);
 const send=m=>{if(!up)return;const o={n:out.length+1,m,at:Date.now()};out.push(o);raw({n:o.n,m})};
-const leave=()=>{if(up){raw({s:'bye'});raw({s:'bye'})}const old=L;L=[];setTimeout(()=>old.forEach(l=>l.end()),500);shut()};
+/* fin = เราเล่นจบเกมแล้ว อีกฝั่งยังเล่นแอนิเมชันต่อเองได้จนจบ ไม่ถือว่าหนี */
+const leave=fin=>{if(up){raw({s:'bye',fin});raw({s:'bye',fin})}const old=L;L=[];setTimeout(()=>old.forEach(l=>l.end()),500);shut()};
 const wake=()=>{if(!document.hidden)for(const l of L)l.kick()};document.addEventListener('visibilitychange',wake);addEventListener('online',wake);addEventListener('pageshow',wake);
-return{create,join,send,leave,clean:s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5),get up(){return up},get host(){return host},get code(){return code},_drop(ms=15000){hold=Date.now()+ms;for(const l of L)l.again()},_cut(i){L[i].end()}}})();
+return{create,join,matched,send,leave,clean:s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5),get up(){return up},get host(){return host},get code(){return code},_drop(ms=15000){hold=Date.now()+ms;for(const l of L)l.again()},_cut(i){L[i].end()}}})();
